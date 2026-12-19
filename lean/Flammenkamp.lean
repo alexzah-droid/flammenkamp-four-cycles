@@ -10,3 +10,5 @@ import Flammenkamp.Powers
 
 import Flammenkamp.TenCases
 import Flammenkamp.Fibers
+import Flammenkamp.Pooled
+import Flammenkamp.Outer

@@ -5,7 +5,7 @@
 #undef main
 int main(int argc,char**argv){
     if(argc!=2)return 1;
-    n=atoi(argv[1]);if(n%2||n<6||n>16)return 2;
+    n=atoi(argv[1]);if(n%2||n<6||n>22)return 2;
     N=n*n;make_table();
     map<int,vector<Box>> lists;
     for(int a=0;a<n;a++)for(int b=a+1;b<n;b++)

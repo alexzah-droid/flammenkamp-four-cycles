@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run in Bash. The full mode recomputes all 111 text logs.
+# Run in Bash. The full mode recomputes all 119 text logs.
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
@@ -10,7 +10,7 @@ case "${1:---quick}" in
 esac
 mkdir -p "$out"
 python3 code/check.py
-for src in shapes cover tight mixed edge margins layouts dual dual_cover centered engine tri_margins tri_projection tri_cover ambiguity rigid axis_certificates; do
+for src in shapes cover tight mixed edge margins layouts dual dual_cover centered engine tri_margins tri_projection tri_cover ambiguity rigid axis_certificates pooled_check outer; do
   "${CXX:-c++}" -std=c++17 -O3 -march=native -Wall -Wextra "code/$src.cpp" -o "build/$src"
 done
 "${CXX:-c++}" -std=c++17 -O3 -march=native -Wall -Wextra -DFORCE_SCALAR code/engine.cpp -o build/engine_scalar
@@ -76,12 +76,26 @@ if (( limit==24 )); then
   python3 code/high_rank.py "$out/graphs-22.txt" | build/engine 22 3 > "$out/high-rank-22.txt"
   python3 code/shared.py "$out/graphs-22.txt" build/engine build/shared-jobs "${WORKERS:-2}" > "$out/shared-22.txt"
   python3 code/frontier.py "$out" > "$out/frontier-22.txt"
+  diff -u results/frontier-22.txt "$out/frontier-22.txt"
+  batch=$(mktemp -d build/batch.XXXXXX)
+  for rank in 2 1; do
+    python3 code/search_frontier.py . build/engine "$batch/rank$rank" "$rank" "${WORKERS:-2}" > "$out/rank$rank-22.txt"
+    diff -u "results/rank$rank-22.txt" "$out/rank$rank-22.txt"
+  done
+  python3 code/pooled.py "$out" > "$out/pooled-22.txt"
+  python3 code/same_totals.py "$out" | build/ambiguity 22 > "$out/same-totals-22.txt"
+  python3 code/small_cover.py "$out" | build/tri_cover 22 > "$out/cyclic-cover-22.txt"
+  python3 code/outer.py build/outer "$batch/outer" "${WORKERS:-2}" > "$out/outer-22.txt"
+  python3 code/outer_audit.py | build/tri_cover 22 > "$out/outer-cover-22.txt"
+  python3 code/audit_frontier.py "$out" forest > "$out/forest-22.txt"
   python3 code/run_centered.py 41 build/centered > "$out/centered.txt"
   diff -u results/centered.txt "$out/centered.txt"
 else
   python3 code/run_centered.py 15 build/centered > "$out/centered.txt"
   awk '$1<=15' results/centered.txt | diff -u - "$out/centered.txt"
 fi
+cut -d' ' -f1-3 results/pooled-22.txt | build/pooled_check > build/pooled-check.txt
+diff -u results/pooled-22.txt build/pooled-check.txt
 python3 code/rigid_inputs.py results geometry | build/engine_scalar 22 3 > build/rigid-scalar.txt
 diff -u results/rigid-geo-22.txt build/rigid-scalar.txt
 python3 code/run_exception.py build/dual > "$out/exception-24.txt"
@@ -99,6 +113,7 @@ if (( limit==24 )); then
   echo "Testing fixed matchings through m=30"
   python3 code/run_tight.py 30 build/tight > "$out/tight.txt"
   python3 code/check.py "$out"
+  python3 code/recover.py "$out"
   diff -ru results "$out"
   echo "All logs reproduced."
 else

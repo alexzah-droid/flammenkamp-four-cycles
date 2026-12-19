@@ -1,8 +1,16 @@
 # Area rigidity and shape restrictions for four-cycle no-three-in-line configurations
 
-Anonymous research draft, revision 3 · 19 December 2026
+Anonymous research draft, revision 4 · 19 December 2026
 
 This supplement contains the source, figures, search logs and formal proofs for the paper. All positions are zero-based. The variable n is the grid side, and m = n/2. Rectangle dimensions are differences of coordinates. The article distinguishes pairings before the no-three-in-line test (layouts) from configurations passing the test. The general four-cycle conjecture remains open.
+
+**[Read the paper](manuscript.pdf)** · [Source](manuscript.tex) · [Lean proofs](lean/Flammenkamp) · [Case logs](results) · [Remaining area triples](results/forest-22.txt)
+
+## Revision 4
+
+For any putative three-area configuration on a 22 by 22 grid, the support graph must be a forest. Thus the areas and both gap profiles determine the ordered shape table. Even when the axis labels of the lengths are lost, the shapes are determined up to individual rotations. The largest rectangle must have area at most 399. These are necessary conditions from computational exclusions. There are 473,586 remaining area triples. No new configuration is claimed.
+
+Sections 30–34 give the integral basis for changes after pooling lengths, a classification of ambiguous layouts, and the geometric exclusions. Revision 3 remains available under [tag v3](https://github.com/alexzah-droid/flammenkamp-four-cycles/tree/v3).
 
 ## What to check first
 
@@ -35,7 +43,7 @@ bash reproduce.sh --quick
 bash reproduce.sh --full
 ~~~
 
-The quick mode audits the full logs, recompiles the programs and reruns the one-area, similarity, two-area and dependent three-area searches through n = 10, the original forced pairings through m = 12 and the central-square cases through m = 15, and all mixed-area, exceptional, equality-case and displacement-profile tests. Full mode regenerates all 111 text logs and compares them byte for byte with the supplied ones. It can take substantial CPU time, particularly for the two-area run at n = 24, three-area runs at n = 22, similarity at n = 24 and the square case (m,r) = (29,0). New files go under `build/`. To use another compatible compiler, set the shell variable `CXX` to its executable name or path.
+The quick mode audits the full logs, recompiles the programs and reruns the one-area, similarity, two-area and dependent three-area searches through n = 10, the original forced pairings through m = 12 and the central-square cases through m = 15, and all mixed-area, exceptional, equality-case and displacement-profile tests. Full mode regenerates all 119 text logs and compares them byte for byte with the supplied ones. It can take substantial CPU time, particularly for the two-area run at n = 24, three-area runs at n = 22, similarity at n = 24 and the square case (m,r) = (29,0). New files go under `build/`. To use another compatible compiler, set the shell variable `CXX` to its executable name or path.
 
 The optional command `python3 code/replay.py results build` compares the original and accelerated two-area programs with the scalar engine on six fixed cases of side 24. It also compares both builds of the three-area engine against six records of side 22. These are multi-million-state regression tests.
 
@@ -100,6 +108,13 @@ One or more `solution` lines immediately before a completion record belong to th
 | high-rank-22.txt | same as tri-N, all positive multiplicities | high_rank.py and engine.cpp |
 | shared-22.txt | same as tri-N, all positive multiplicities | shared.py and engine.cpp |
 | frontier-22.txt | A, B, C, rank, one or two pairs U,V | frontier.py |
+| rank2-22.txt, rank1-22.txt | same as tri-N, all positive multiplicities | search_frontier.py and engine.cpp |
+| cyclic-cover-22.txt | n, A, B, C, placements, nodes, hits including subsets | small_cover.py and tri_cover.cpp |
+| pooled-22.txt | A, B, C, tables, separate profiles, pooled profiles, two ambiguity flags | pooled.py and pooled_check.cpp |
+| same-totals-22.txt | equal-count witnesses, then the ambiguity format restricted to changes of unordered shapes | same_totals.py and ambiguity.cpp |
+| outer-22.txt | n, A, B, C, nodes, hits, with a prescribed maximum rectangle | outer.py and outer.cpp |
+| outer-cover-22.txt | same as cyclic-cover, no prescribed rectangle | outer_audit.py and tri_cover.cpp |
+| forest-22.txt | A, B, C after all exclusions in this revision | audit_frontier.py |
 | tri-cover-N.txt | n, A, B, C, candidates, nodes, hits including smaller area sets | cover_inputs.py and tri_cover.cpp |
 
 The area key is (area, 0). The ratio key is the reduced short-to-long ratio. The boundary search may repeat a solution under tied boundary choices. Its raw hits are never used as orbit counts. For a common area or a common ratio, both algorithms agree through n = 22. At n = 24 only the boundary search was run for these conditions. Three specialized pair-label tests share a search engine. The file `band.py` first enumerates the possible one-axis matchings directly for the equality parameters.
@@ -116,7 +131,7 @@ Write A < B < C. Every table in the axis and ambiguity tests uses all three area
 
 The graph log retains every dependent or cyclic triple. Independent ratios have p = q = i = j = 0. Run `python3 code/connectivity.py results/graphs-22.txt` to compare the arithmetic criterion in Theorem 15 with a direct enumeration of cycles without chords. A witness in the ambiguity log gives mode 0 (equal totals) or 1 (different totals), then two lists of eleven ordered shapes. The completion record follows its witnesses. Two witnesses need not use the same margins.
 
-In tri-margins the area counts are k, l and m−k−l. In tri-N bit l of the kth mask (starting at 1) admits the first two counts k,l. These two series are restricted to multiplicatively dependent ratios. The archive also tests all 27 cyclic triples that admit a layout but never a second table at its margins, all 11 independent triples of cycle rank at least three, and all 55 independent triples of rank two with intersecting basis cycles. Fifteen of the 27 are already covered by the dependent series. For side 22 other independent triples usually receive only the axis tests. The three-area exact-cover series covers all triples through n = 10 and the dependent triples at n = 12 and 14. Leaves using fewer than three areas are discarded for the comparison.
+In tri-margins the area counts are k, l and m−k−l. In tri-N bit l of the kth mask (starting at 1) admits the first two counts k,l. These two series are restricted to multiplicatively dependent ratios. The archive also tests all 27 cyclic triples that admit a layout but never a second table at its margins, all 11 independent triples of cycle rank at least three, and all 55 independent triples of rank two with intersecting basis cycles. Fifteen of the 27 are already covered by the dependent series. On side 22 the remaining cyclic triples and every triple with maximum area above 399 have now had geometric tests. The three-area exact-cover series covers all triples through n = 10 and the dependent triples at n = 12 and 14. Leaves using fewer than three areas are discarded for the comparison.
 
 The graph, cycle, projection, ambiguity and geometry checks are separate. The supplied Python audit computes the graph ranks from components, obtains the dependent ratios by prime exponents, checks every projected layout and verifies the recorded area masks. It also recomputes all possible axis profiles through n = 12 for the dependent table counts and the entire projection at n = 10. Run the full mode to repeat all negative searches.
 
@@ -124,12 +139,26 @@ The graph, cycle, projection, ambiguity and geometry checks are separate. The su
 
 Run `python3 code/fibers.py results/graphs-22.txt` to enumerate the equality cases in Theorem 20. The script tests the two possible assignments of interval widths for disjoint supports. For a common cell it computes a nonnegative table by taking one step from the forced signed origin. The witnesses checked in `Fibers.lean` demonstrate both sharp bounds independently of this count.
 
-The file `frontier-22.txt` lists the 1,072 remaining cyclic triples after the stated exclusions. Its 942 rows of rank one and 130 rows of rank two are potential cases for future geometric searches. To examine one of them with every positive multiplicity after compiling the programs, use the commands below. The first command prepares, but does not execute, the remaining jobs.
+The historical file `frontier-22.txt` lists the 1,072 remaining cyclic triples in revision 3. Each has now been searched at all 45 positive count vectors. The driver requires a fresh working directory per batch and verifies the checksum of its input. After compilation use the commands below to repeat the new geometry separately. The log in each case should match the file of the same name under `results/`.
 
 ~~~sh
-python3 code/frontier.py results jobs > build/remaining.txt
-head -1 build/remaining.txt | build/engine 22 3
+batch=$(mktemp -d build/repeat.XXXXXX)
+python3 code/search_frontier.py . build/engine "$batch/r2" 2 6 > "$batch/rank2-22.txt"
+python3 code/search_frontier.py . build/engine "$batch/r1" 1 6 > "$batch/rank1-22.txt"
+python3 code/outer.py build/outer "$batch/large" 2 > "$batch/outer-22.txt"
+python3 code/small_cover.py results | build/tri_cover 22 > "$batch/cyclic-cover-22.txt"
+python3 code/outer_audit.py | build/tri_cover 22 > "$batch/outer-cover-22.txt"
+python3 code/audit_frontier.py results forest > "$batch/forest-22.txt"
+for path in "$batch"/*.txt; do diff -u "results/$(basename "$path")" "$path"; done
 ~~~
+
+`audit_frontier.py` reconstructs the strata by graph traversal from the original projection and exclusions. `small_cover.py` samples eight triples per rank with the fewest placements. The high-area search fixes one maximum rectangle by symmetry and keeps all three areas available. `outer_audit.py` independently enumerates boxes and prepares five unanchored exact-cover tests per maximum, including the two extremes in placement count. The two samples provide a second search for 31 triples. Only the full mode repeats the large negative searches automatically.
+
+### Forgetting the axes
+
+Theorem 22 concerns integer moves. Proposition 24 concerns realizable axis pairings before the geometric test. Among the 479 projected triples of positive pooled dimension, 461 already have pairs of witnesses with different unordered shapes in `ambiguity-22.txt`. For the other 18 triples the Python audit and a C++ program enumerate all tables separately. Both flags in `pooled-22.txt` are zero. At fixed totals, 193 independent and 26 dependent triples allow ambiguity. The latter witnesses are checked by reconstructing both axis pairings from their lists of gaps.
+
+Use `python3 code/recover.py results` to reconstruct the ordered table and its symmetrization from the projection witness for each of the 483,698 forest triples before the final area cutoff. The function `recover(steps, rows, cols)` returns a sparse dictionary of cell multiplicities, or `None` if a nonnegative table with those margins is impossible. Use `order(edges)` to compute a leaf elimination order for a forest of ordered cells. For pooled counts supply the same dictionary on both axes. The diagonal must then be halved, and only one copy of each symmetric off-diagonal pair retained. A recovered table alone does not establish axis realizability or geometric feasibility.
 
 ## Arithmetic experiment in Section 15
 
@@ -162,9 +191,12 @@ The project depends only on Lean 4.37.1 and its standard library. The source fil
 | Corollary 16, normalized arithmetic reductions | TenCases.lean, independent, dependent, distinct |
 | Corollary 16, the ten pairs of isolated tables and their axis witnesses | Connectivity.lean, first, second and Powers.lean, dependent1 through dependent8 |
 | Theorem 20, numerical bounds, explicit families and axis pairings | Fibers.lean, bounds, witness6, witness8 |
+| Theorem 22 and Corollary 23, transposition, the single-hexagon implication and the numerical bound for eleven rectangles | Pooled.lean, flip, single_hex, interval |
+| Proposition 25, uniqueness implications under leaf elimination, and symmetrization | Pooled.lean, ordered, pooled, pooled_forest |
+| Proposition 26, large sides, endpoint reflection and the three possible dimensions | Outer.lean, long_sides, reflect, side22 |
 | Proposition 18, removal of a square using all four corners | Border.lean, border_iff, interior, split_areas, drop_largest |
 
-The declarations use the standard axioms propext, Classical.choice and Quot.sound. The formalized statements do not rely on compiled decision procedures or the external search logs. In particular the proofs via Laurent polynomials and the general connectivity argument in Theorem 15 are given in the paper. The isolated examples use kernel reduction. Proposition 7, Corollary 8, the numerical strengthening of Proposition 12 and Propositions 13, 17, 19 and Corollary 21 depend on exhaustive computations. The Lean files do not establish completeness of the C++ searches.
+The declarations use the standard axioms propext, Classical.choice and Quot.sound. The formalized statements do not rely on compiled decision procedures or the external search logs. In particular the proofs via Laurent polynomials and the general connectivity argument in Theorem 15 are given in the paper. The isolated examples use kernel reduction. Proposition 7, Corollary 8, the numerical strengthening of Proposition 12 and Propositions 13, 17, 19, 24–26 and Corollary 21 depend on exhaustive computations. The Lean files do not establish completeness of the C++ searches.
 
 ## Typesetting and integrity
 

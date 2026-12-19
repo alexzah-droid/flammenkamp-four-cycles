@@ -22,7 +22,7 @@
 {\LARGE\bfseries Area rigidity and shape restrictions for\\[4pt]
 four-cycle no-three-in-line configurations\par}
 \vspace{9pt}
-{\small Anonymous research draft, revision 3 \quad $\cdot$ \quad 19 December 2026}
+{\small Anonymous research draft, revision 4 \quad $\cdot$ \quad 19 December 2026}
 \end{center}
 \begin{abstract}
 We study sets of $4m$ points on a $2m\times 2m$ grid with no three
@@ -38,9 +38,12 @@ an integral basis for changes preserving both gap profiles and
 characterize when it connects all nonnegative tables.
 Of $721\,764$ triples on side $22$, exactly $1\,405$ admit distinct
 shape tables with identical realizable profiles. In ten cases the
-basis fails to connect some such pair. For any three-area
-configuration on that grid, the areas and both profiles leave at most
-six possible shape tables.
+basis fails to connect some such pair. Pooling both axes, we find
+$461$ triples with ambiguous shapes up to rotation, only $219$ if
+area totals are fixed. We exclude every cyclic support for
+three-area configurations on this grid and bound the largest
+area by $399$. Given the areas, both profiles determine the ordered
+table, and pooled lengths determine the shapes up to rotation.
 Exhaustive searches give five classes with one area through side
 $\boardmax$ and five with two areas through side $\dualmax$.
 All are in Flammenkamp's list. Selected statements are verified
@@ -1624,18 +1627,284 @@ Proposition~\ref{prop:dependent} and the preceding searches give
 independence and exclude rank above two and intersecting basis
 cycles. Apply Theorem~\ref{th:fiber}, with uniqueness for a forest.
 \end{proof}
-The bound six is sharp for the surviving margin problem.
-Existence of a configuration attaining it is open.
+The bound is sharp for the margin problem at this stage.
+Section~\ref{sec:cyclic} tests the surviving cyclic triples.
+\newpage
+\section{Forgetting the axes}\label{sec:pool}
+
+Suppose we are given all $2m$ side lengths, with repetition, but
+do not know which came from the rows. Call this the \emph{pooled
+profile}. An \emph{unoriented table} counts rectangles by the
+unordered pair $\{h,w\}$, so a square is counted once. Write $\pi$
+for the map from ordered to unoriented tables. A \emph{pooled move}
+is a signed integer change of the latter preserving the pooled
+profile. It need not be realizable on the grid.
+
+\begin{theorem}\label{th:pool}
+Let $r$ be the cycle rank of $G_D$ for three areas. The lattice of
+pooled moves has rank
+\[
+ d=\begin{cases}
+ \lfloor r/2\rfloor &\text{for independent ratios},\\
+ \lceil r/2\rceil &\text{for dependent ratios}.
+ \end{cases}
+\]
+Project one basis move of Theorem~\ref{th:three} from each pair of
+distinct indices exchanged by transposition. In the dependent case
+also project the move with $u=v$ if present. These projections
+form an integral basis. Prescribing area totals leaves rank $d$ in
+the independent case and $\max(0,d-1)$ in the dependent case.
+\end{theorem}
+
+\begin{proof}
+Represent an unordered shape by an edge on the set of lengths,
+with a loop counting twice towards the degree. To lift any pooled
+move, make red and blue copies of edges according to the positive
+and negative coefficients. At each vertex pair red edge ends with
+blue edge ends arbitrarily. This decomposes the copies into closed
+alternating walks, including possible loops. Orient each walk
+along its traversal, then reverse just the blue edges. Each vertex
+now has equally many outgoing red and blue edges, and likewise for
+incoming edges. Taking tails as heights gives an ordered move
+mapping to the prescribed one. This is the alternating-walk
+argument for graph incidence relations, cf.~\cite{vill}. No
+realizability of the lifted margins is asserted.
+
+Transposition takes the independent move indexed by $(U,V)$ to
+the negative of the move indexed by $(V,U)$. In the dependent case
+it exchanges $u$ and $v$ without changing the sign, by reversing
+the cyclic index via $k\mapsto j-1-k$. There is at most one fixed
+index in either case. An independent fixed index projects to zero.
+
+The lift proves generation over the integers. For independence,
+a linear combination $Z$ of the selected representatives with
+$\pi Z=0$ satisfies $Z+Z^{\mathsf T}=0$. In the original basis
+each chosen coefficient occurs alone, or doubled for a fixed
+dependent index. Thus all vanish. The claim about totals follows
+from the common nonzero vector $(j-i,-j,i)$ in the dependent case.
+\end{proof}
+\newpage
+\section{How many shapes survive rotation?}
+
+\begin{corollary}\label{cor:pool}
+If $d=0$, the areas and pooled profile determine the unoriented
+table. If $d=1$ and the ratios are independent, at most
+$1+\lfloor m/3\rfloor$ unoriented tables are possible. For
+dependent ratios with $d=1$ and all three areas present the bound
+is $1+\lfloor(m-3)/j\rfloor$.
+\end{corollary}
+\begin{proof}
+The first claim follows from the zero kernel. In the independent
+case the generator has three positive and three negative entries.
+Indeed, for each area, say $C$, the matching uses
+$(U/A,V/B)$ in one direction and $(U/B,V/A)$ in the other.
+Equality up to reversal would force $A=B$ or $U=V$.
+The two extreme nonnegative tables at distance $k$ in the integer
+parameter therefore differ by at least $3k$ rectangles on each
+side, so $3k\le m$. In the dependent case the count of area $B$
+varies by $jk$ and lies between $1$ and $m-2$.
+\end{proof}
+
+\paragraph{Sharpness with realizable axes.}
+The six ordered tables for $(6,8,24)$ in Theorem~\ref{th:fiber}
+give exactly four unoriented tables. In the order of the Lean
+witness the numbers of $1$ by $6$ rectangles, allowing rotation,
+are $2,1,3,2,4,3$. Thus four values occur even with both axes
+specified separately. These tables do not pass the geometric
+test in Section~\ref{sec:cyclic}.
+
+\paragraph{A second rank calculation.}
+In the graph on lengths let $e$ and $v$ denote the numbers of
+edges and vertices, and let $b$ count bipartite components.
+The unsigned incidence matrix has nullity $e-v+b$ over the
+rationals. Indeed, a vector in its left kernel changes sign across
+each edge, so every bipartite component gives one free value and
+any odd cycle or loop forces zero throughout its component.
+The script \texttt{pooled.py} compares this count with
+Theorem~\ref{th:pool} on every cyclic or dependent triple on side $22$.
+
+\paragraph{Formal check.}
+For a symmetric support, suppose every ordered move is skew-symmetric.
+For two tables $X,Y$ with the same pooled profile,
+$X+X^{\mathsf T}-Y-Y^{\mathsf T}$ is then both symmetric and
+skew-symmetric, hence zero. Diagonal entries count squares twice.
+The Lean module \texttt{Pooled} proves this argument, the
+transposition rule for a hexagon and the ordered and pooled
+uniqueness implications given a leaf elimination order.
+\newpage
+\section{Pooled profiles on side 22}
+
+\begin{proposition}[Computational]\label{prop:pooled}
+Exactly $461$ area triples on side $22$ admit two layouts with
+the same pooled profile and different unoriented tables. If the
+area totals must also coincide the count is $219$. Both lists of
+triples are unchanged if the two axis profiles must coincide
+separately.
+\end{proposition}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Ratios & Any totals & Equal totals & Different totals\\
+\midrule
+Independent & 193 & 193 & 0\\
+Dependent & 268 & 26 & 268\\
+\midrule
+Total & 461 & 219 & 268\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns may overlap. The assertions concern the
+existence of a pair of layouts for a given area triple. We do
+not assert that any prescribed repartition of the lengths
+between the axes is realizable.
+
+\begin{proof}
+Of $721\,764$ triples, $626$ have $d>0$. Intersecting with the
+axis projection leaves $479$. For $461$ of these, forgetting the
+orientation in at least one pair of witnesses from
+Proposition~\ref{prop:ambiguity} already gives different tables.
+The witnesses retain their separate margins. All $268$ dependent
+triples here have witnesses with different area totals.
+
+For the other $18$ triples we enumerate every multiset of eleven
+ordered cells using all three areas. For each table passing both
+axis tests we sort the $22$ lengths and separately sort the eleven
+unordered shapes. Within each triple we group by the former and
+check uniqueness of the latter. The $17\,571$ feasible tables
+give $17\,568$ pairs of margins and $1\,456$ pooled profiles,
+counted separately per triple. No group has two different shape
+multisets. Python and C++ enumerations with different pairing
+algorithms agree on every row of \texttt{pooled-22.txt}.
+
+Finally, all independent moves preserve totals. For dependent
+ratios, Theorem~\ref{th:pool} requires $d\ge2$ for a nonzero
+pooled change preserving totals. There are $27$ such triples.
+Only $(6,18,54)$ fails the axis projection. For each of the
+other $26$, the file \texttt{same-totals-22.txt} supplies two
+tables with matching separate profiles and area totals, and
+different unordered shapes. Their axis pairings are reconstructed
+by the verifier. This gives $193+26=219$.
+\end{proof}
+\newpage
+\section{Testing the cyclic triples on side 22}\label{sec:cyclic}
+
+Of $490\,869$ triples admitting layouts, the earlier tests remove
+$489$ dependent triples, $5\,535$ independent ones containing $441$,
+twelve further cyclic cases, eleven high-rank cases and $52$ with
+intersecting cycles. The exclusions are disjoint. Of the $484\,770$
+remaining triples, $483\,698$ have rank zero, $942$ rank one and
+$130$ rank two.
+
+\paragraph{Geometric search.}
+For each of these cyclic triples we allow all $\binom{10}{2}=45$ positive
+multiplicity vectors. A state compatible with several vectors is
+searched once. The audit reconstructs the two input lists from the
+axis projection and previous exclusions, counting components
+directly. It checks every multiplicity mask and completion record.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Rank & Triples & Count vectors & States & Hits\\
+\midrule
+2 & 130 & $5\,850$ & $2\,122\,885\,002$ & 0\\
+1 & 942 & $42\,390$ & $5\,237\,650\,963$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A second program uses exact cover without symmetry reduction.
+In each rank we chose the eight triples with the fewest candidate
+rectangles, breaking ties lexicographically. No solution was found
+in $3\,675\,578$ and $30\,716$ states for ranks two and one
+respectively. This check covers only those sixteen cases.
+
+\begin{proposition}[Computational]\label{prop:cyclic}
+For a three-area configuration on side $22$, the graph $G_{21}$
+of all shapes allowed by its areas is a forest. With the three
+areas given, the two axis profiles determine the ordered table.
+The pooled profile determines the unoriented table.
+\end{proposition}
+\begin{proof}
+The two searches complete the cyclic exclusions of Section~29.
+For an edge $e=(h,w)$ of the remaining forest, remove $e$ and
+take the component containing the height vertex $h$. Write
+$H_e,W_e$ for its sets of height and width labels. Subtracting
+the width sums from the height sums cancels every internal edge.
+Thus for profiles $R,S$ we recover
+\[
+ X_{hw}=\sum_{a\in H_e} R_a-\sum_{b\in W_e} S_b.
+\]
+Substituting the pooled profile $R+S$ for both arguments gives
+$X_{hw}+X_{wh}$, twice the desired count for a square.
+\end{proof}
+
+The script \texttt{recover.py} uses leaf elimination to recover
+both tables from the projection witness for each of the $483\,698$
+forest triples above. A table can still admit many placements.
+\newpage
+\section{Placing a large rectangle first}\label{sec:outer}
+
+\begin{proposition}[Computational]\label{prop:outer}
+In any configuration with exactly three areas on side $22$, every
+rectangle has area at most $399$.
+\end{proposition}
+
+\begin{proof}
+For coordinates in $\{0,\ldots,D\}$ an area greater than $D(D-2)$
+forces each side to have length $D-1$ or $D$. Each corresponding
+interval has an endpoint at $0$ or $D$. Reflections therefore
+move one such rectangle to the origin. For $D=21$ the three
+possible areas each have a single orbit under the eight symmetries.
+The Lean module \texttt{Outer} checks the side bound, reflection
+step and arithmetic classification.
+
+Take all triples with largest area $C>399$, including those
+failing the axis tests. Prescribe one rectangle of area $C$ in
+the position shown below by its height and width at the origin.
+Search for the other ten, allowing all three areas throughout
+and requiring all three to occur by the end. Any solution with
+repeated maximum area would still have a representative in this
+search, since any one of its largest rectangles can be chosen first.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$C$ & First shape & Triples & States & Hits\\
+\midrule
+400 & $20\times20$ & $12\,880$ & $29\,627\,663$ & 0\\
+420 & $20\times21$ & $13\,041$ & $86\,499\,394$ & 0\\
+441 & $21\times21$ & $13\,203$ & $23\,106\,184$ & 0\\
+\midrule
+Total & & $39\,124$ & $139\,233\,241$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The search uses the scalar line tests from Section~\ref{sec:dualgeo}.
+This calculation does not use any exclusion based on cycle rank.
+\end{proof}
+
+\paragraph{Cross-check.}
+For each maximum we order triples by the number of placements
+of their rectangles before fixing the first one, with ties broken
+lexicographically. For a list of length $N$ we select indices
+$\lfloor k(N-1)/4\rfloor$ for $0\le k\le4$, starting at zero.
+The exact-cover program considers all placements with no prescribed
+first rectangle, even allowing proper subsets of the three areas.
+All fifteen checks were negative in $137\,059\,062$ states.
+
+\paragraph{Overlap.}
+The case $C=441$ was already excluded. Of the $483\,698$ forest
+triples from Section~\ref{sec:cyclic}, exactly $5\,892$ have $C=400$
+and $4\,220$ have $C=420$. Hence at most $473\,586$ triples remain.
 \newpage
 \section{Further directions}
-At sides $22$ and $24$ at least three areas and two aspect ratios
-up to rotation are required. On side $22$ start with $490\,869$
-realizable triples. Remove $489$ dependent triples, $5\,535$ independent
-ones containing $441$, twelve further cyclic cases, eleven high-rank
-cases and $52$ with intersecting cycles. The exclusions are disjoint.
-At most $484\,770$ remain. Of these $483\,698$ have rank zero, $942$
-rank one and $130$ rank two. The archive lists the $1\,072$ cyclic
-triples as a next search family. The general conjecture remains open.
+The file \texttt{forest-22.txt} gives the $473\,586$ triples
+left by these exclusions. One next step is to use the cuts in
+Proposition~\ref{prop:cyclic} to reject partial assignments of actual
+pairs. The general conjecture remains open. The negative searches
+depend on the programs. Lean does not certify their completeness.
 
 \paragraph{Availability and review.}
 The accompanying archive contains the manuscript source, figures,
@@ -1695,5 +1964,8 @@ Preprint, arXiv:1307.0124 (2013).
 \bibitem{aoki} S.~Aoki and A.~Takemura.
 \href{https://doi.org/10.1080/00949650410001690079}{Markov chain Monte Carlo exact tests for incomplete two-way contingency tables}.
 \emph{J. Stat. Comput. Simul.} \textbf{75} (2005), 787--812.
+\bibitem{vill} R.~H. Villarreal.
+\href{https://doi.org/10.1080/00927879508825412}{Rees algebras of edge ideals}.
+\emph{Communications in Algebra} \textbf{23} (1995), 3513--3524.
 \end{thebibliography}
 \end{document}

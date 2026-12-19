@@ -136,6 +136,12 @@ def verify(maxside,maxtight):
     assert [tuple(map(int,s.split())) for s in (folder/'profiles.txt').read_text().splitlines()]==[row(m) for m in range(1,16)]
     verify_dual(folder,checks,records)
     verify_three(folder,checks,records)
+    import audit_frontier,small_cover,pooled,same_totals,outer_audit
+    audit_frontier.verify(folder)
+    small_cover.verify(folder)
+    pooled.verify(folder)
+    same_totals.verify(folder)
+    outer_audit.verify(folder)
     print('All witness, coverage and table checks passed.')
 
 if __name__=='__main__':verify(24,30)
