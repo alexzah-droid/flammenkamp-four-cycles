@@ -1,49 +1,95 @@
 # Area rigidity and shape restrictions for four-cycle no-three-in-line configurations
 
-Anonymous research draft, revision 4 · 19 December 2026
+## Status
 
-This supplement contains the source, figures, search logs and formal proofs for the paper. All positions are zero-based. The variable n is the grid side, and m = n/2. Rectangle dimensions are differences of coordinates. The article distinguishes pairings before the no-three-in-line test (layouts) from configurations passing the test. The general four-cycle conjecture remains open.
+**active research release v3, work in progress**
+
+The [v3 tag](https://github.com/alexzah-droid/flammenkamp-four-cycles/tree/v3) preserves the earlier release. The manuscript and search logs here are from [revision 4](https://github.com/alexzah-droid/flammenkamp-four-cycles/tree/v4), dated 19 December 2026. The draft awaits independent review.
 
 **[Read the paper](manuscript.pdf)** · [Source](manuscript.tex) · [Lean proofs](lean/Flammenkamp) · [Case logs](results) · [Remaining area triples](results/forest-22.txt)
 
-## Revision 4
+On an n × n grid with n = 2m, pair the rows, pair the columns and match the two sets of pairs to form m rectangles. Each rectangle gives a four-cycle when you alternate row and column moves between corners. This *layout* is a *configuration* if no three of its 4m corners are collinear. Coordinates start at zero. Heights and widths are differences of coordinates.
 
-For any putative three-area configuration on a 22 by 22 grid, the support graph must be a forest. Thus the areas and both gap profiles determine the ordered shape table. Even when the axis labels of the lengths are lost, the shapes are determined up to individual rotations. The largest rectangle must have area at most 399. These are necessary conditions from computational exclusions. There are 473,586 remaining area triples. No new configuration is claimed.
+## Proven/verified
 
-Sections 30–34 give the integral basis for changes after pooling lengths, a classification of ambiguous layouts, and the geometric exclusions. Revision 3 remains available under [tag v3](https://github.com/alexzah-droid/flammenkamp-four-cycles/tree/v3).
+### Computational results
 
-## What to check first
+The searches count configurations up to the eight symmetries of the square. Each count below is the total across the indicated even grid sizes.
 
-From the extracted directory, run the following command using Python 3.9 or newer with assertions enabled.
+| Condition | Grid side n | Classes |
+|---|---|---|
+| One common area | 2 through 24 | [5](figures/classes.pdf) |
+| Similar rectangles, allowing rotation | 2 through 24 | The same 5 |
+| Exactly two areas | 4 through 24 | [5](figures/dual.pdf) |
+| Exactly three areas, all triples | 6 through 10 | [3](code/examples.py) |
+| Exactly three areas, multiplicatively dependent ratios only | 6 through 22 | 1, at n = 10 |
+
+The last two rows overlap. The dependent case has areas 1, 4 and 8.
+
+On **22 × 22**, the geometric searches give two necessary conditions for a configuration with exactly three areas. The largest rectangle has area at most 399, and the graph joining possible heights to widths for those areas must be a forest. Given the three areas, the row and column gap profiles then determine the ordered shape table. Pooling both profiles still determines the shapes up to individual rotations.
+
+Sections 30–34 of the manuscript cover the integral basis for changes after pooling, ambiguous layouts and the geometric exclusions.
+
+### Lean proofs
+
+* [Area rigidity](lean/Flammenkamp/Rigidity.lean) proves that if every rectangle has area greater than m(m−1), each crosses both midlines and has height plus width equal to 2m.
+* [Two-area uniqueness](lean/Flammenkamp/TwoAreas.lean) proves that for two fixed areas, the two gap profiles determine the multiplicities of ordered shapes.
+* [Pooled.lean](lean/Flammenkamp/Pooled.lean) proves uniqueness under leaf elimination. [Outer.lean](lean/Flammenkamp/Outer.lean) classifies the possible dimensions above area 399 on side 22.
+
+The [declaration list](#lean-proofs-by-manuscript-statement) gives the scope of the formalization. Lean does not certify the completeness of the C++ searches.
+
+## Open / in progress
+
+**Flammenkamp’s conjecture.** It remains open whether there are only finitely many four-cycle configurations up to square symmetry and whether Flammenkamp’s fifteen examples exhaust them.
+
+**Three areas on 22 × 22.** The [remaining frontier](results/forest-22.txt) contains **473,586 candidate area triples**. Whether any admits a configuration remains open. No new configuration is claimed.
+
+* The [revision 3 frontier](results/frontier-22.txt) contained 1,072 cyclic triples. The searches for the [942 rank-one triples](results/rank1-22.txt) and [130 rank-two triples](results/rank2-22.txt) recorded no solutions.
+* Of the 483,698 forest triples left before the final area cutoff, the [large-rectangle search](results/outer-22.txt) excluded 5,892 with maximum area 400 and 4,220 with maximum area 420. The earlier tests had already excluded 441.
+
+## Quick start reproduction
+
+Run these commands from the repository root. Check the files before rebuilding anything. On macOS, `shasum -a 256 -c SHA256SUMS` is an alternative to `sha256sum`.
 
 ~~~sh
-python3 code/check.py
+sha256sum -c SHA256SUMS
 ~~~
 
-This audit uses the standard library. It checks every starting case and group identifier, coverage of the parameter sets, the number of candidates in the exact-cover groups, the tabulated node totals, and every reported solution. It checks all point triples of reported solutions by integer determinants and reduces witnesses by the eight symmetries of the square. It also checks all ten configuration diagrams against the resulting orbits and the three extra representatives against the three-area logs, computes the profile table and exercises the small independent checks in `identities.py`.
-
-An empty case log is evidence of a finished run only when paired with its completion record and a trusted execution of the search. Checking logged results alone cannot prove exhaustiveness. The complete search can be repeated from the supplied source.
-
-## Optional comparison with the original examples
-
-Save the [four-cycle note](https://wwwhomes.uni-bielefeld.de/~achim/no3in/four_cycle_decomposition_note.html) as note.html, preserving the original HTML. Run the command below to parse its SVG data and compare all diagrams with the figure representatives.
-
-~~~sh
-python3 code/gallery.py note.html
-~~~
-
-The test also compares the three additional examples at positions 4, 12 and 13 in the gallery. The source used on 19 December 2026 had SHA-256 `67c883289c79cff930425074ff0622627bd8eff460c681535066e7aac167f1c7`. Its diagram order or markup could change. This external file is only needed for the gallery comparison.
-
-## Repeating the computations
-
-Use Bash, Python 3.9 or newer and a C++17 compiler supporting GCC or Clang bit-count intrinsics. The recorded environment was x86-64 macOS with Apple Clang 21.0.0 and Python 3.9.6. No online data, Python packages or external solvers are needed for the search. The commands below run from the root of the supplement.
+**Quick run.** Use Bash, Python 3.9 or newer with assertions enabled, and a C++17 compiler supporting GCC or Clang bit-count intrinsics. No external solvers, third-party Python packages or online data are needed for the search.
 
 ~~~sh
 bash reproduce.sh --quick
+~~~
+
+This audits the supplied logs, compiles the search programs and compares selected reruns with the logs. Generated binaries and logs go under `build/`. To audit the logs alone, run `python3 code/check.py`.
+
+**Lean build.** Use the [pinned Lean 4.37.1 toolchain](lean/lean-toolchain) with Lake. The project uses only Lean and its standard library.
+
+~~~sh
+(cd lean && lake build)
+~~~
+
+**Full reproduction.** This command regenerates all 119 text logs and compares them byte for byte with `results/`. Allow substantial CPU time.
+
+~~~sh
 bash reproduce.sh --full
 ~~~
 
-The quick mode audits the full logs, recompiles the programs and reruns the one-area, similarity, two-area and dependent three-area searches through n = 10, the original forced pairings through m = 12 and the central-square cases through m = 15, and all mixed-area, exceptional, equality-case and displacement-profile tests. Full mode regenerates all 119 text logs and compares them byte for byte with the supplied ones. It can take substantial CPU time, particularly for the two-area run at n = 24, three-area runs at n = 22, similarity at n = 24 and the square case (m,r) = (29,0). New files go under `build/`. To use another compatible compiler, set the shell variable `CXX` to its executable name or path.
+## Reproduction details
+
+### Log audit
+
+[The Python audit](code/check.py) checks starting cases, group identifiers, parameter coverage, exact-cover candidate counts and tabulated node totals. For every reported solution, it tests all point triples by integer determinants and reduces witnesses under the eight symmetries of the square. It compares the orbits with the data for the ten one- and two-area diagrams and checks the three additional representatives against the three-area logs. It also recomputes the profile table and runs the independent checks in [identities.py](code/identities.py).
+
+A case with no reported solutions needs a completion record. Establishing exhaustiveness also requires a trusted execution of the search. Auditing the logs alone cannot establish it.
+
+### Search modes
+
+Quick mode reruns the one-area, similarity, two-area and dependent three-area searches through n = 10, the original forced pairings through m = 12 and the central-square cases through m = 15. It also runs all mixed-area, exceptional, equality-case and displacement-profile tests.
+
+In full mode, particularly expensive cases include two areas at n = 24, three areas at n = 22, similarity at n = 24 and the square case (m,r) = (29,0). The recorded environment was x86-64 macOS with Apple Clang 21.0.0 and Python 3.9.6. Set `CXX` to another compatible compiler’s executable name or path, for example `CXX=g++ bash reproduce.sh --quick`. The script uses `-march=native` when the compiler accepts it.
+
+### Targeted comparisons
 
 The optional command `python3 code/replay.py results build` compares the original and accelerated two-area programs with the scalar engine on six fixed cases of side 24. It also compares both builds of the three-area engine against six records of side 22. These are multi-million-state regression tests.
 
@@ -56,9 +102,19 @@ diff -u results/similar-22.txt build/similar-22.txt
 diff -u results/cover-22.txt build/cover-22.txt
 ~~~
 
-## Repeating the two largest area computations
+### Optional comparison with the original examples
 
-After compilation, the following commands reproduce the axis log and its full geometric search. The worker count controls the number of single-threaded C++ processes. It defaults to two in the shell script. The scheduler sorts results by area pair, independently of the worker count.
+Save the [four-cycle note](https://wwwhomes.uni-bielefeld.de/~achim/no3in/four_cycle_decomposition_note.html) as note.html, preserving the original HTML. Run the command below to parse its SVG data and compare all diagrams with the figure representatives.
+
+~~~sh
+python3 code/gallery.py note.html
+~~~
+
+The test also compares the three additional examples at positions 4, 12 and 13 in the gallery. The source used on 19 December 2026 had SHA-256 `67c883289c79cff930425074ff0622627bd8eff460c681535066e7aac167f1c7`. Its diagram order or markup could change. This external file is only needed for the gallery comparison.
+
+### Two areas at n = 24 and dependent triples at n = 22
+
+After compilation, the following commands reproduce the axis log and its full geometric search. The worker count controls the number of single-threaded C++ processes. It defaults to two in the shell script. The scheduler sorts results by area pair or triple, independently of the worker count.
 
 ~~~sh
 build/margins 24 > build/margins-24.txt
@@ -139,7 +195,7 @@ The graph, cycle, projection, ambiguity and geometry checks are separate. The su
 
 Run `python3 code/fibers.py results/graphs-22.txt` to enumerate the equality cases in Theorem 20. The script tests the two possible assignments of interval widths for disjoint supports. For a common cell it computes a nonnegative table by taking one step from the forced signed origin. The witnesses checked in `Fibers.lean` demonstrate both sharp bounds independently of this count.
 
-The historical file `frontier-22.txt` lists the 1,072 remaining cyclic triples in revision 3. Each has now been searched at all 45 positive count vectors. The driver requires a fresh working directory per batch and verifies the checksum of its input. After compilation use the commands below to repeat the new geometry separately. The log in each case should match the file of the same name under `results/`.
+The searches in revision 4 tested all 45 positive multiplicity vectors for each of the 1,072 cyclic triples in `frontier-22.txt`. The driver requires a fresh working directory per batch and verifies the checksum of its input. After compilation use the commands below to repeat the new geometry separately. The log in each case should match the file of the same name under `results/`.
 
 ~~~sh
 batch=$(mktemp -d build/repeat.XXXXXX)
@@ -164,16 +220,9 @@ Use `python3 code/recover.py results` to reconstruct the ordered table and its s
 
 Run `python3 code/two_areas.py` to print the grid side, number of possible areas, number of triples (smaller area, larger area, multiplicity of the smaller), number passing the sum test, and number also passing the parity test. The tests use side lengths between 1 and n−1. They provide necessary conditions only. The optional gallery comparison verifies the identities of the five known examples with two areas as well as their survival of these tests.
 
-## Lean proofs
+## Lean proofs by manuscript statement
 
-Install the toolchain pinned in `lean/lean-toolchain` or use an existing matching Lean installation. From the extracted directory run
-
-~~~sh
-cd lean
-lake build
-~~~
-
-The project depends only on Lean 4.37.1 and its standard library. The source files print the axioms of the following declarations in the namespace `Flammenkamp`.
+The [Lean build](#quick-start-reproduction) prints the axioms of the following declarations in the namespace `Flammenkamp`.
 
 | Manuscript statement | Declaration |
 |---|---|
@@ -196,10 +245,20 @@ The project depends only on Lean 4.37.1 and its standard library. The source fil
 | Proposition 26, large sides, endpoint reflection and the three possible dimensions | Outer.lean, long_sides, reflect, side22 |
 | Proposition 18, removal of a square using all four corners | Border.lean, border_iff, interior, split_areas, drop_largest |
 
-The declarations use the standard axioms propext, Classical.choice and Quot.sound. The formalized statements do not rely on compiled decision procedures or the external search logs. In particular the proofs via Laurent polynomials and the general connectivity argument in Theorem 15 are given in the paper. The isolated examples use kernel reduction. Proposition 7, Corollary 8, the numerical strengthening of Proposition 12 and Propositions 13, 17, 19, 24–26 and Corollary 21 depend on exhaustive computations. The Lean files do not establish completeness of the C++ searches.
+The listed declarations use at most the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The formalized statements do not rely on compiled decision procedures or the external search logs. In particular the proofs via Laurent polynomials and the general connectivity argument in Theorem 15 are given in the paper. The isolated examples use kernel reduction. Proposition 7, Corollary 8, the numerical strengthening of Proposition 12 and Propositions 13, 17, 19, 24–26 and Corollary 21 depend on exhaustive computations. The Lean files do not establish completeness of the C++ searches.
 
-## Typesetting and integrity
+## Typesetting and figures
 
-The six vector figures are included. Regenerating them with `python3 code/figure.py`, `python3 code/plates.py`, `python3 code/move_figure.py`, `python3 code/cycle_figure.py` and `python3 code/fiber_figure.py` requires ReportLab. The data are in `code/examples.py`. Use `tectonic manuscript.tex` to typeset the article. Tectonic 0.17.0 was used for the supplied copy. In the ZIP distribution, `shasum -a 256 -c SHA256SUMS` verifies the original files before any local rebuild.
+The six vector figures are included. Regenerating them with `python3 code/figure.py`, `python3 code/plates.py`, `python3 code/move_figure.py`, `python3 code/cycle_figure.py` and `python3 code/fiber_figure.py` requires ReportLab. The configuration representatives are in [examples.py](code/examples.py). Use `tectonic manuscript.tex` to typeset the article. Tectonic 0.17.0 was used for the supplied copy.
 
-No author names, journal assignment or priority claims have been supplied. The paper describes the role of AI assistance and the need for independent review.
+## License
+
+[MIT License](LICENSE) · Copyright (c) 2026 Alex Zah (Alexander Zakharov)
+
+## Citation
+
+For the code, proofs and data, cite [alexzah-droid/flammenkamp-four-cycles](https://github.com/alexzah-droid/flammenkamp-four-cycles) with the tag or commit you used. The accompanying manuscript is anonymous.
+
+> *[Area rigidity and shape restrictions for four-cycle no-three-in-line configurations](manuscript.pdf).* Anonymous research draft, revision 4, 19 December 2026. [Source, proofs and computation logs](https://github.com/alexzah-droid/flammenkamp-four-cycles/tree/v4).
+
+The manuscript describes the role of AI assistance and the need for independent review. It makes no claim of publication or priority.

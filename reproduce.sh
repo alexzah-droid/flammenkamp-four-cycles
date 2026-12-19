@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run in Bash. The full mode recomputes all 119 text logs.
 set -euo pipefail
-cd "$(dirname "$0")"
+CDPATH= cd -- "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
 case "${1:---quick}" in
   --quick) limit=10; out=build/quick ;;
@@ -10,10 +10,16 @@ case "${1:---quick}" in
 esac
 mkdir -p "$out"
 python3 code/check.py
+cxx=${CXX:-c++}
+flags=(-std=c++17 -O3 -Wall -Wextra)
+# Some compiler targets do not support native CPU tuning.
+if "$cxx" -march=native -x c++ -c -o /dev/null - </dev/null 2>/dev/null; then
+  flags+=(-march=native)
+fi
 for src in shapes cover tight mixed edge margins layouts dual dual_cover centered engine tri_margins tri_projection tri_cover ambiguity rigid axis_certificates pooled_check outer; do
-  "${CXX:-c++}" -std=c++17 -O3 -march=native -Wall -Wextra "code/$src.cpp" -o "build/$src"
+  "$cxx" "${flags[@]}" "code/$src.cpp" -o "build/$src"
 done
-"${CXX:-c++}" -std=c++17 -O3 -march=native -Wall -Wextra -DFORCE_SCALAR code/engine.cpp -o build/engine_scalar
+"$cxx" "${flags[@]}" -DFORCE_SCALAR code/engine.cpp -o build/engine_scalar
 for ((n=2; n<=limit; n+=2)); do
   for family in area similar; do
     echo "Boundary search at n=$n, $family"
