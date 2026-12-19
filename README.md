@@ -1,0 +1,173 @@
+# Area rigidity and shape restrictions for four-cycle no-three-in-line configurations
+
+Anonymous research draft, revision 3 · 19 December 2026
+
+This supplement contains the source, figures, search logs and formal proofs for the paper. All positions are zero-based. The variable n is the grid side, and m = n/2. Rectangle dimensions are differences of coordinates. The article distinguishes pairings before the no-three-in-line test (layouts) from configurations passing the test. The general four-cycle conjecture remains open.
+
+## What to check first
+
+From the extracted directory, run the following command using Python 3.9 or newer with assertions enabled.
+
+~~~sh
+python3 code/check.py
+~~~
+
+This audit uses the standard library. It checks every starting case and group identifier, coverage of the parameter sets, the number of candidates in the exact-cover groups, the tabulated node totals, and every reported solution. It checks all point triples of reported solutions by integer determinants and reduces witnesses by the eight symmetries of the square. It also checks all ten configuration diagrams against the resulting orbits and the three extra representatives against the three-area logs, computes the profile table and exercises the small independent checks in `identities.py`.
+
+An empty case log is evidence of a finished run only when paired with its completion record and a trusted execution of the search. Checking logged results alone cannot prove exhaustiveness. The complete search can be repeated from the supplied source.
+
+## Optional comparison with the original examples
+
+Save the [four-cycle note](https://wwwhomes.uni-bielefeld.de/~achim/no3in/four_cycle_decomposition_note.html) as note.html, preserving the original HTML. Run the command below to parse its SVG data and compare all diagrams with the figure representatives.
+
+~~~sh
+python3 code/gallery.py note.html
+~~~
+
+The test also compares the three additional examples at positions 4, 12 and 13 in the gallery. The source used on 19 December 2026 had SHA-256 `67c883289c79cff930425074ff0622627bd8eff460c681535066e7aac167f1c7`. Its diagram order or markup could change. This external file is only needed for the gallery comparison.
+
+## Repeating the computations
+
+Use Bash, Python 3.9 or newer and a C++17 compiler supporting GCC or Clang bit-count intrinsics. The recorded environment was x86-64 macOS with Apple Clang 21.0.0 and Python 3.9.6. No online data, Python packages or external solvers are needed for the search. The commands below run from the root of the supplement.
+
+~~~sh
+bash reproduce.sh --quick
+bash reproduce.sh --full
+~~~
+
+The quick mode audits the full logs, recompiles the programs and reruns the one-area, similarity, two-area and dependent three-area searches through n = 10, the original forced pairings through m = 12 and the central-square cases through m = 15, and all mixed-area, exceptional, equality-case and displacement-profile tests. Full mode regenerates all 111 text logs and compares them byte for byte with the supplied ones. It can take substantial CPU time, particularly for the two-area run at n = 24, three-area runs at n = 22, similarity at n = 24 and the square case (m,r) = (29,0). New files go under `build/`. To use another compatible compiler, set the shell variable `CXX` to its executable name or path.
+
+The optional command `python3 code/replay.py results build` compares the original and accelerated two-area programs with the scalar engine on six fixed cases of side 24. It also compares both builds of the three-area engine against six records of side 22. These are multi-million-state regression tests.
+
+A single boundary run and an exact-cover run can be repeated after compilation.
+
+~~~sh
+python3 code/sweep.py 22 similar build/shapes > build/similar-22.txt
+build/cover 22 > build/cover-22.txt
+diff -u results/similar-22.txt build/similar-22.txt
+diff -u results/cover-22.txt build/cover-22.txt
+~~~
+
+## Repeating the two largest area computations
+
+After compilation, the following commands reproduce the axis log and its full geometric search. The worker count controls the number of single-threaded C++ processes. It defaults to two in the shell script. The scheduler sorts results by area pair, independently of the worker count.
+
+~~~sh
+build/margins 24 > build/margins-24.txt
+diff -u results/margins-24.txt build/margins-24.txt
+python3 code/run_dual.py 24 build/margins-24.txt build/engine build/jobs-24 3 > build/dual-24.txt
+diff -u results/dual-24.txt build/dual-24.txt
+build/tri_margins 22 > build/tri-margins-22.txt
+diff -u results/tri-margins-22.txt build/tri-margins-22.txt
+python3 code/run_tri.py 22 build/tri-margins-22.txt build/engine build/triple-jobs-22 2 > build/tri-22.txt
+diff -u results/tri-22.txt build/tri-22.txt
+~~~
+
+For full runs use `WORKERS=3 bash reproduce.sh --full` to change the number of geometric search workers. The two-area log at n = 24 combines jobs from the original two-area program and optimized builds of the same search. Use the supplied engine to repeat them. For two areas the implementations use the same rank, row tie break and diagonal tests. They are variants of one algorithm. Compilation with `-DFORCE_SCALAR` disables the optional AVX-512 row operations in `engine.cpp`. Both versions are built and compared on small three-area problems, and the 27 additional cyclic cases are replayed in scalar mode. The determinant-based exact-cover code provides a separate algorithm.
+
+For a short targeted test use the command below. It selects areas 4 and 12 on side 8. The mask 14 permits one, two or three occurrences of the smaller area. Both two-area orbits on this grid should appear.
+
+~~~sh
+echo "4 12 14" | build/dual 8
+~~~
+
+## How to read the records
+
+One or more `solution` lines immediately before a completion record belong to that case. Each tuple a,b,c,d denotes the four corners formed by rows a,b and columns c,d. A zero in the last field of a search record means that no solution was found. The number of recursive calls includes completed leaves and failed states. Different search trees have different node counts.
+
+| Files under results | Record columns | Program |
+|---|---|---|
+| area-N.txt, similar-N.txt | done, height, width, left column, nodes, hits | shapes.cpp via sweep.py |
+| cover-N.txt | area or ratio, n, two key entries, candidates, nodes, hits | cover.cpp |
+| mixed.txt | n, candidates, nodes, hits | mixed.cpp using cover.cpp |
+| tight.txt | m, r, candidates, nodes, hits | tight.cpp via run_tight.py |
+| edge.txt | m, a, candidates, nodes, hits | edge.cpp using tight.cpp via band.py |
+| margins-N.txt | n, A, B, k, tables after sums and parity, realizable tables | margins.cpp |
+| layouts-N.txt | n, A, B, k, realizable tables, labelled layouts | layouts.cpp |
+| dual-N.txt | n, A, B, mask, starts, nodes, hits | dual.cpp or engine.cpp via run_dual.py |
+| dual-cover-N.txt | n, A, B, candidates, nodes, hits including single-area leaves | dual_cover.cpp using cover.cpp |
+| centered.txt | m, r, candidates, nodes, hits | centered.cpp using tight.cpp via run_centered.py |
+| exception-24.txt | n, A, B, mask, starts, nodes, hits | dual.cpp via run_exception.py |
+| profiles.txt | n, D, profiles, one-axis permutations, layouts, common-area layouts | profiles.py |
+| graphs-22.txt | n, A, B, C, p, q, i, j, cycle rank | area_graphs.py |
+| ambiguity-22.txt | n, A, B, C, differences, states, equal totals possible, unequal totals possible | area_graphs.py and ambiguity.cpp |
+| projection-N.txt | A, B, C, then m shape codes | tri_projection.cpp |
+| certificates-22.txt | one permutation of the 22 coordinate letters per profile | axis_certificates.cpp |
+| rigid-22.txt | A, B, C, tables after sums and parity, realizable tables | rigid_inputs.py and rigid.cpp |
+| tri-margins-N.txt | n, A, B, C, k, l, tables after sums and parity, realizable tables | tri_margins.cpp |
+| tri-N.txt | n, A, B, C, m−2 masks, starts, nodes, hits | engine.cpp via run_tri.py |
+| rigid-geo-22.txt | same as tri-N, all positive multiplicities | rigid_inputs.py and engine.cpp |
+| high-rank-22.txt | same as tri-N, all positive multiplicities | high_rank.py and engine.cpp |
+| shared-22.txt | same as tri-N, all positive multiplicities | shared.py and engine.cpp |
+| frontier-22.txt | A, B, C, rank, one or two pairs U,V | frontier.py |
+| tri-cover-N.txt | n, A, B, C, candidates, nodes, hits including smaller area sets | cover_inputs.py and tri_cover.cpp |
+
+The area key is (area, 0). The ratio key is the reduced short-to-long ratio. The boundary search may repeat a solution under tied boundary choices. Its raw hits are never used as orbit counts. For a common area or a common ratio, both algorithms agree through n = 22. At n = 24 only the boundary search was run for these conditions. Three specialized pair-label tests share a search engine. The file `band.py` first enumerates the possible one-axis matchings directly for the equality parameters.
+
+## What the two-area files establish
+
+The values A and B are distinct, with A < B. The positive integer k is the number of rectangles of area A. The tables count ordered shape multiplicities, so swapping a non-square rectangle's two sides changes its entry. The axis log includes a row for every triple with at least one table satisfying the separate gap-sum bounds and parities. The Python audit independently generates this set by keeping Pareto-minimal attainable pairs of sums for each parity. In the geometric log, bit k is set when the corresponding realizable table count is positive. Only pairs with a nonempty mask have a geometric job. Each of these jobs must have a completion record.
+
+The margin solver tries the least supported free endpoint or a gap of remaining multiplicity one with fewer placements. It rejects insufficient supplies of individual gaps and excessive required total gap against the free indices. An independent algorithm enumerating actual axis matchings checks every table count through n = 18, using a base-ten representation valid for at most nine pairs. The exact-cover cross-check on all pairs through n = 16 includes single-area solutions in its raw output. The audit removes these before comparing two-area orbits. The full two-area geometry is tested through n = 24. A separate restricted geometric test is included for k = 1 and B at least 144. The latter uses all 98 possible A below 144 for B = 144 and 51 arithmetic survivors for larger B.
+
+## What the three-area files establish
+
+Write A < B < C. Every table in the axis and ambiguity tests uses all three areas. In the projection files a code 3(h−1) + r means height h and area number r, starting at zero. Division gives the width. The certificate file pairs consecutive letters, with A = 0 through V = 21. Sort the eleven absolute differences in each record. The resulting 70,165 distinct profiles must exactly match those used by the projection witnesses on both axes. The audit reconstructs pairings separately for the ambiguity examples. A certificate validates an axis pairing. Collinearity requires the separate geometric test.
+
+The graph log retains every dependent or cyclic triple. Independent ratios have p = q = i = j = 0. Run `python3 code/connectivity.py results/graphs-22.txt` to compare the arithmetic criterion in Theorem 15 with a direct enumeration of cycles without chords. A witness in the ambiguity log gives mode 0 (equal totals) or 1 (different totals), then two lists of eleven ordered shapes. The completion record follows its witnesses. Two witnesses need not use the same margins.
+
+In tri-margins the area counts are k, l and m−k−l. In tri-N bit l of the kth mask (starting at 1) admits the first two counts k,l. These two series are restricted to multiplicatively dependent ratios. The archive also tests all 27 cyclic triples that admit a layout but never a second table at its margins, all 11 independent triples of cycle rank at least three, and all 55 independent triples of rank two with intersecting basis cycles. Fifteen of the 27 are already covered by the dependent series. For side 22 other independent triples usually receive only the axis tests. The three-area exact-cover series covers all triples through n = 10 and the dependent triples at n = 12 and 14. Leaves using fewer than three areas are discarded for the comparison.
+
+The graph, cycle, projection, ambiguity and geometry checks are separate. The supplied Python audit computes the graph ranks from components, obtains the dependent ratios by prime exponents, checks every projected layout and verifies the recorded area masks. It also recomputes all possible axis profiles through n = 12 for the dependent table counts and the entire projection at n = 10. Run the full mode to repeat all negative searches.
+
+### Fixed margins and remaining cases
+
+Run `python3 code/fibers.py results/graphs-22.txt` to enumerate the equality cases in Theorem 20. The script tests the two possible assignments of interval widths for disjoint supports. For a common cell it computes a nonnegative table by taking one step from the forced signed origin. The witnesses checked in `Fibers.lean` demonstrate both sharp bounds independently of this count.
+
+The file `frontier-22.txt` lists the 1,072 remaining cyclic triples after the stated exclusions. Its 942 rows of rank one and 130 rows of rank two are potential cases for future geometric searches. To examine one of them with every positive multiplicity after compiling the programs, use the commands below. The first command prepares, but does not execute, the remaining jobs.
+
+~~~sh
+python3 code/frontier.py results jobs > build/remaining.txt
+head -1 build/remaining.txt | build/engine 22 3
+~~~
+
+## Arithmetic experiment in Section 15
+
+Run `python3 code/two_areas.py` to print the grid side, number of possible areas, number of triples (smaller area, larger area, multiplicity of the smaller), number passing the sum test, and number also passing the parity test. The tests use side lengths between 1 and n−1. They provide necessary conditions only. The optional gallery comparison verifies the identities of the five known examples with two areas as well as their survival of these tests.
+
+## Lean proofs
+
+Install the toolchain pinned in `lean/lean-toolchain` or use an existing matching Lean installation. From the extracted directory run
+
+~~~sh
+cd lean
+lake build
+~~~
+
+The project depends only on Lean 4.37.1 and its standard library. The source files print the axioms of the following declarations in the namespace `Flammenkamp`.
+
+| Manuscript statement | Declaration |
+|---|---|
+| Theorem 2, strict area implication | Rigidity.lean, area_rigidity |
+| Theorem 5, upper bound on the deficit | Band.lean, band_bound |
+| Inequality (2) under its semiperimeter and side assumptions | Band.lean, uniform_bound |
+| Exclusion of (m−1) by m rectangles for m > 4 | Band.lean, no_near_square |
+| Four translated copies with positive even m or m divisible by three | Half.lean, no_half_even and Third.lean, no_half_three |
+| Theorem 9, uniqueness of the two layers from both margins | TwoAreas.lean, TwoAreas.unique |
+| Theorem 10, numerical bounds and geometric contradiction in normalized coordinates | Exceptional.lean, Exceptional.one_swapped, Exceptional.two_or_more and Exceptional.obstruction |
+| Theorem 11, only possible excess above the lower endpoint | Exceptional.lean, Exceptional.only_excess |
+| Theorem 11, moments from the completed lists and the resulting divisibility exclusions | Diagonal.lean, Diagonal.moments and Diagonal.exclusions |
+| Theorem 14, independent normalized coefficient arrays | ThreeAreas.lean, generate, unique, converse, finite_support |
+| Theorem 14, one-dimensional support step and dependent switch | ThreeAreas.lean, endpoints, rotate_inverse, constant_product, switch |
+| Corollary 16, normalized arithmetic reductions | TenCases.lean, independent, dependent, distinct |
+| Corollary 16, the ten pairs of isolated tables and their axis witnesses | Connectivity.lean, first, second and Powers.lean, dependent1 through dependent8 |
+| Theorem 20, numerical bounds, explicit families and axis pairings | Fibers.lean, bounds, witness6, witness8 |
+| Proposition 18, removal of a square using all four corners | Border.lean, border_iff, interior, split_areas, drop_largest |
+
+The declarations use the standard axioms propext, Classical.choice and Quot.sound. The formalized statements do not rely on compiled decision procedures or the external search logs. In particular the proofs via Laurent polynomials and the general connectivity argument in Theorem 15 are given in the paper. The isolated examples use kernel reduction. Proposition 7, Corollary 8, the numerical strengthening of Proposition 12 and Propositions 13, 17, 19 and Corollary 21 depend on exhaustive computations. The Lean files do not establish completeness of the C++ searches.
+
+## Typesetting and integrity
+
+The six vector figures are included. Regenerating them with `python3 code/figure.py`, `python3 code/plates.py`, `python3 code/move_figure.py`, `python3 code/cycle_figure.py` and `python3 code/fiber_figure.py` requires ReportLab. The data are in `code/examples.py`. Use `tectonic manuscript.tex` to typeset the article. Tectonic 0.17.0 was used for the supplied copy. In the ZIP distribution, `shasum -a 256 -c SHA256SUMS` verifies the original files before any local rebuild.
+
+No author names, journal assignment or priority claims have been supplied. The paper describes the role of AI assistance and the need for independent review.

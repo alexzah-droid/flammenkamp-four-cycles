@@ -1,0 +1,5 @@
+name = "fourcycles"
+version = "1.0.0"
+defaultTargets = ["Flammenkamp"]
+[[lean_lib]]
+name = "Flammenkamp"
