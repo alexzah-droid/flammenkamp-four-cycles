@@ -1,0 +1,1312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=26mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor={blue}]{hyperref}
+\linespread{1.12}
+\hypersetup{pdftitle={Diagonal moments and area restrictions for four-cycle no-three-in-line configurations}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sq}[1]{[#1]_0}
+\newcommand{\halfmax}{30}
+\newcommand{\boardmax}{24}
+\newcommand{\dualmax}{24}
+\DeclareMathOperator{\per}{per}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Diagonal moments and area restrictions for\\[4pt]
+four-cycle no-three-in-line configurations\par}
+\vspace{9pt}
+{\small Working paper for review \quad $\cdot$ \quad 20 December 2026}
+\end{center}
+\begin{abstract}
+A maximum no-three-in-line set whose incidence cycles all have
+length four decomposes into rectangles. We bound the sum of the areas
+of any $k$ of them. A local identity converts the loss relative to
+an endpoint bound into two second moments of diagonal indices.
+The capacity of a diagonal then gives a cubic correction, with different
+values for even and odd $k$. We also study the more restrictive regime
+in which every area exceeds $m(m-1)$ on a grid of side $2m$.
+Here paired permutations describe all layouts before the line tests.
+For two distinct areas the gap multiplicities determine the entire
+table of ordered shapes. We give geometric obstructions when all but
+one of the areas equal $m^2$, and report exhaustive computations
+through side 24 for one or two areas. The ten resulting symmetry classes
+are all known examples. Neither finiteness nor completeness of
+the unrestricted gallery follows.
+\end{abstract}
+\section{The four-cycle problem}
+For a positive integer $n$ write $\Sq n=\{0,\ldots,n-1\}$. A set of points of $\Sq n^2$ with no
+three on a Euclidean line has at most $2n$ points, by counting rows.
+The classical problem asks when this bound can be attained
+\cite{guy,flam92,prellCSP}. At equality every row and column has two points.
+View a selected point as an edge between its row and its column.
+The resulting simple bipartite graph is 2-regular. A four-cycle consists
+of the corners of an axis-parallel rectangle.
+
+Flammenkamp \cite{four} asks whether only finitely many configurations
+have all cycles of length four, and more specifically whether his fifteen
+examples exhaust the possibilities up to the eight symmetries of the grid.
+For such configurations $n=2m$, since every cycle uses two rows and two
+columns. The rectangles may overlap in their interiors. Only their corners
+are marked. We give restrictions on their shapes and a finite classification
+for several subfamilies. The unrestricted conjectures remain open.
+
+A \emph{layout} consists of a pairing of all row indices, a pairing of all
+column indices and a bijection between the two sets of pairs. There are
+$((2m-1)!!)^2m!$ labelled layouts. A \emph{configuration} is a layout whose
+$4m$ corners have no collinear triple. We measure the height $h=b-a$ and
+width $w=d-c$ of $(a,b;c,d)$ in grid spacings, where $a<b$ are rows
+and $c<d$ are columns. We do not allow arbitrary row or column permutations
+as geometric symmetries.
+
+An axis pairing with prescribed gaps is a multi Skolem problem.
+Nordh \cite[Corollary~7 and Theorems~15, 19]{nordh} gives the
+one-axis sum bound and relates its equality case to permutation
+displacements. Our counting problem couples two such pairings.
+A bijection must match each row gap to an admissible column gap.
+The final geometric test also depends on which pairs are matched.
+
+Two different constraints operate here. The endpoints of disjoint
+pairs have limited total spread. Independently, even a layout using
+each endpoint exactly once on each axis may overfill a diagonal.
+We first combine these constraints without placing any restriction
+on the number of areas. Later we use linear gap sums, which have
+a particularly rigid equality case. The finite classifications at
+the end use exact line tests in all directions.
+
+\section{An area bound for every subfamily}
+Write $D=n-1$. For $1\le k\le m$ define
+\[
+ U_n(k)=\sum_{j=1}^k(n-2j+1)^2,\qquad
+ p(k)=\begin{cases}
+ k(k^2-1)/6 & k\text{ odd},\\
+ k(k^2+2)/6 & k\text{ even}.
+ \end{cases}
+\]
+\begin{theorem}\label{moment}
+For any $k$ rectangles of a configuration, the sum of their areas
+is at most $U_n(k)-p(k)$. In fact it suffices to forbid triples on
+lines of slopes $1$ and $-1$ and to require disjoint row pairs
+and disjoint column pairs.
+\end{theorem}
+We use signed distances in grid units without the usual factor
+$1/\sqrt{2}$. The sign matters since opposite parallel lines
+have separate capacities.
+
+\begin{lemma}\label{pack}
+Let $Z$ be a list of $2k$ integers with multiplicities at most two.
+Then $\sum_{z\in Z}z^2\ge p(k)$.
+\end{lemma}
+\begin{proof}
+Put $t=\lfloor k/2\rfloor$. Charge each entry $t^2$ and
+deduct at most $(t^2-z^2)_+=\max(0,t^2-z^2)$.
+The total deduction is at most twice the sum over all integer values.
+Thus
+\[
+ \sum_{z\in Z}z^2\ge 2kt^2-2\sum_{z=-t}^t(t^2-z^2).
+\]
+Using $\sum_{j=1}^t j^2=t(t+1)(2t+1)/6$ gives the stated values.
+For $k=2t+1$ equality fills every index from $-t$ through $t$
+twice. For $k=2t$ equality fills the interior twice and puts
+two entries in total on the boundary $\{-t,t\}$. This follows
+because an unused interior slot or an exterior entry makes one of
+the two estimates strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{moment}]
+For each rectangle $(a,b;c,d)$ append $a-c,b-d$ to a list $P$
+and $a+d-D,b+c-D$ to a list $Q$. Each entry of $P$ corresponds
+to a distinct marked point on a line $x-y=z$. The analogous
+lines for $Q$ have equation $x+y=D+z$. Thus each list satisfies
+Lemma~\ref{pack}. We use just one of the two line indices at each
+corner. This assignment gives the local identity
+\begin{align*}
+ & (2a-D)^2+(2b-D)^2+(2c-D)^2+(2d-D)^2\\
+ &\quad=4(b-a)(d-c)\\
+ &\qquad+2\big((a-c)^2+(b-d)^2+(a+d-D)^2+(b+c-D)^2\big).
+\end{align*}
+Indeed the mixed products inside the parentheses sum to
+$-2(b-a)(d-c)$, and collecting the unmixed terms gives the left side
+after doubling. Each axis contributes at most $2U_n(k)$ to
+the sum of the left sides, since the largest $2k$ weights
+$(2x-D)^2$ occur in pairs at the two ends of the axis.
+Writing $S$ for the selected area sum gives
+\[
+ 4S+2\sum_{z\in P}z^2+2\sum_{z\in Q}z^2\le4U_n(k).
+\]
+Applying the lemma twice proves the bound.
+\end{proof}
+
+\begin{corollary}
+If $A_1\ge\cdots\ge A_m$ are the areas, then
+\[
+ A_k\le\left\lfloor\frac{U_n(k)-p(k)}{k}\right\rfloor,\qquad
+ \sum_{j=1}^m A_j\le
+ \begin{cases}
+ m(7m^2-1)/6 & m\text{ odd},\\
+ m(7m^2-4)/6 & m\text{ even}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Use the $k$ largest rectangles and then substitute
+$U_{2m}(m)=m(4m^2-1)/3$.
+\end{proof}
+
+\paragraph{Equality and an example.}
+For a full layout each list sums to zero, since each axis contributes
+every coordinate once to the relevant sum. Thus in the even case
+equality requires one occurrence at each boundary index in each list.
+For a proper subfamily equality also requires the outermost $k$
+indices at both ends on each axis, so the same balance applies.
+On side four take $(1,3;1,2)$ and $(0,2;0,3)$.
+Their areas sum to $2+6=8=U_4(2)-p(2)$. The two diagonal lists
+are permutations of $(-1,0,0,1)$. Direct determinant checks
+confirm the configuration. Among the $24\,783$ nonempty subsets
+of the fifteen representatives in \cite{four}, the only other
+equality occurs on side two. This finite observation gives no
+sharpness claim for larger boards.
+
+\paragraph{How to use the estimate.}
+For a proposed multiset of areas one may sort it and test all prefix
+sums before computing a single pairing. For instance on side 22 the
+first two areas have sum at most $21^2+19^2-2=800$. This is a necessary
+test, and other constraints can be stronger. For equal areas the
+linear gap bound below already gives $A\le m^2$ by the arithmetic
+and geometric mean inequality. The moment estimate is intended
+for nonuniform lists. We make no claim of a runtime improvement
+in the searches reported here.
+\section{A sharp area threshold for crossing the midlines}
+
+Split both axes between $m-1$ and $m$. Let $t$ count row pairs wholly in
+the first half. There are also $t$ wholly in the second half. Define $s$
+likewise for columns. A layout with $t=s=0$ has a permutation matrix
+of marked points in each of the four $m\times m$ quadrants. This connects
+the four-cycle problem to Prellberg's four-corner conjecture \cite{corners},
+which excludes four permutation quadrants for $m>5$ in the full problem.
+We do not assume that conjecture.
+
+\begin{lemma}\label{lem:gap}
+For any layout, with rectangle dimensions $(h_i,w_i)$,
+\[
+  \sum_i(h_i+w_i)\le 2m^2-2(t^2+s^2).
+\]
+Equality with $2m^2$ holds exactly when every pair crosses its midline.
+\end{lemma}
+\begin{proof}
+The sum of row gaps is the sum of all row indices minus twice the
+sum of the smaller indices of the pairs. It is at most $m^2$, reached
+when these smaller indices are precisely $\Sq m$. With $t$ smaller
+indices in the second half, their sum increases by at least
+$\sum_{j=0}^{t-1}[(m+j)-(m-t+j)]=t^2$. Apply the same argument to columns.
+\end{proof}
+
+\begin{theorem}[Area rigidity]\label{th:rigid}
+If $h_iw_i>m(m-1)$ for every rectangle in a layout, then
+$h_i+w_i=2m$ for each $i$, and every rectangle crosses both midlines.
+More generally, if $A$ is the least area, then
+\[
+  t^2+s^2 \le m^2-\frac m2\left\lceil 2\sqrt A\right\rceil .
+\]
+\end{theorem}
+\begin{proof}
+A pair of positive integers with sum at most $2m-1$ has product at most
+$\lfloor(2m-1)^2/4\rfloor=m(m-1)$. Thus each semiperimeter is at
+least $2m$ under the strict hypothesis. Lemma~\ref{lem:gap} forces equality
+term by term and $t=s=0$. In general, each integer semiperimeter is
+at least $\lceil 2\sqrt A\rceil$. Sum these inequalities and use the lemma.
+\end{proof}
+
+Sharpness for layouts holds at every $m\ge2$. Start with gaps $m$
+on both axes. Replace the row pairs $(0,m)$ and $(m-1,2m-1)$ by
+$(0,m-1)$ and $(m,2m-1)$. The minimum area becomes $m(m-1)$
+and two pairs fail to cross.
+
+The strict inequality matters even for configurations. On $\Sq4^2$ take
+$(0,1;0,2)$ and $(2,3;1,3)$. The area equals $m(m-1)=2$ in both
+rectangles and neither crosses the row midline. To see the absence of
+a triple, a line through two corners of one rectangle is either an axis
+line or a diagonal. The diagonals meet neither of the other rectangle's
+two rows within the column range of the board, and conversely.
+
+For a fixed positive integer $c$ and $m>c$, suppose instead that
+every area is at least $m(m-c)$. Since $\sqrt{m(m-c)}\ge m-c$,
+the general bound gives $t^2+s^2\le cm$. Deleting the rectangles
+with a noncrossing pair leaves at least $m-2\sqrt{2cm}$ rectangles
+crossing both midlines. Their points in each quadrant occupy distinct
+rows and columns. Thus the loss of a linear term in the area
+threshold costs at most order $\sqrt m$ rectangles for fixed $c$.
+
+The proof of the strict implication in Lean uses weight
+$|2x+1-2m|$ at index $x$. Two endpoint weights sum to at least twice
+their gap, with equality precisely for a crossing pair. The weights on
+one axis sum to $2m^2$. This gives the equality case without sorting.
+
+
+\section{Displacement profiles and a counting formula}
+
+Under Theorem~\ref{th:rigid}, every rectangle has a unique first-half row
+$i$ and first-half column $j$. For an integer $d$ it has the form
+\begin{equation}\label{eq:box}
+ (i,\ m+i+d\ ;\ j,\ m+j-d),\qquad
+ i,j,i+d,j-d\in\Sq m,\qquad d^2<m .
+\end{equation}
+Its area is $m^2-d^2$. Conversely any exact cover of the four sets
+of $m$ endpoint indices by such boxes gives a layout satisfying the
+strict inequality. This equivalence uses no tests for collinearity.
+
+Let $D=\lfloor\sqrt{m-1}\rfloor$ and let $c_v$ count permutations
+$\pi$ of $\Sq m$ with exactly $v_d$ indices having displacement
+$\pi(i)-i=d$ for each $-D\le d\le D$ and no other displacements.
+These counts are multiplicities of diagonal profiles of permutation
+matrices, equivalent after reflection to the X-rays in \cite{xrays}.
+Writing $z_j=0$ for $|j|>D$, the coefficients can be generated by
+\[
+  \per (z_{j-i})_{0\le i,j<m}=\sum_v c_v\prod_{d=-D}^D z_d^{v_d}.
+\]
+
+\begin{theorem}\label{th:count}
+The number of labelled layouts satisfying the strict area inequality is
+\[
+  \sum_v c_v^2\prod_{d=-D}^D v_d! .
+\]
+\end{theorem}
+\begin{proof}
+The row pairs determine a permutation $i\mapsto i+d$ and the column
+pairs determine one of the form $j\mapsto j-d$. Given the first profile
+$v$, the second must have profile $(v_{-d})_d$. These two profiles have
+the same multiplicity by inversion of permutations. For each $d$, match
+the corresponding $v_d$ row pairs bijectively to the column pairs of
+opposite displacement. Each bijection yields the boxes in
+\eqref{eq:box}, and every layout recovers both permutations and every
+bijection uniquely.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$2m$ & $D$ & Profiles & Permutations & Labelled layouts \\
+\midrule
+ 8&1&3&5&46\\
+16&2&33&400&307\,704\\
+22&3&480&60\,216&2\,055\,821\,552\\
+24&3&672&183\,988&34\,199\,949\,200\\
+30&3&1\,631&5\,284\,109&245\,980\,642\,111\,104\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table counts permutations on one axis. To compute the coefficients,
+process rows in order and store a polynomial for each used-column set.
+Choosing an unused $j$ in row $i$ multiplies the weight by $z_{j-i}$.
+The full-column state gives the displayed permanent.
+
+
+\section{When the area is constant}
+
+\begin{theorem}\label{th:forced}
+Suppose every rectangle in a layout has the same area $A>m(m-1)$.
+Then $A=m^2-r^2$ for an integer $0\le r\le D$. For $r=0$ there
+are $m!$ labelled layouts. For $r>0$ the condition $2r\mid m$ is
+necessary and sufficient for a layout, and the number is $((m/2)!)^2$.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:box} every displacement has absolute value $r$.
+If $r=0$, both permutations are identities and any bijection works.
+Otherwise group the indices of $\Sq m$ by their residue modulo $r$.
+Within each resulting chain every index must map to a neighbour.
+Its first element must map to the second, and only the second can
+map to the first. Removing them and repeating shows that all chain
+lengths must be even. They differ by at most one, so they are equal
+and $2r\mid m$.
+
+Conversely, when $2r\mid m$, both axes have the same forced partner
+permutation
+\[
+  \pi(i)=i+(-1)^{\lfloor i/r\rfloor}r .
+\]
+There are $m/2$ occurrences of each sign. Matching opposite signs
+on the two axes gives the asserted count.
+\end{proof}
+
+The proof after the first sentence applies whenever all rectangles have
+semiperimeter $2m$ and the same area, even for $r>D$. Indeed
+Lemma~\ref{lem:gap} still forces all pairs to cross. This observation
+allows a larger numerical test of the forced pairings.
+
+\subsection*{Two prescribed areas}
+Under the strict inequality allow only $m^2$ and $m^2-r^2$, where
+$1\le r\le D$. Let $L_j$ be the lengths of the $r$ residue chains.
+An axis permutation now consists of fixed points and disjoint
+adjacent transpositions within each chain. This follows by looking
+at the first index, which is either fixed or exchanged with the next.
+Define
+\[
+  C_k=[z^k]\prod_{j=0}^{r-1}
+  \left(\sum_{\ell=0}^{\lfloor L_j/2\rfloor}
+     \binom{L_j-\ell}{\ell} z^\ell\right).
+\]
+Indeed, compressing each adjacent pair into one object gives the
+binomial coefficient. With $k$ transpositions on each axis the
+displacement counts are $k,m-2k,k$ at $-r,0,r$.
+Theorem~\ref{th:count} therefore gives exactly
+$C_k^2(k!)^2(m-2k)!$ labelled layouts with $2k$ nonsquares.
+In particular an odd number of nonsquares is impossible.
+
+\subsection*{The case of four translated copies}
+For $r=0$, the corners consist of four translates of the graph of a
+permutation $f$ of $\Sq m$ by the vectors $(0,0),(m,0),(0,m),(m,m)$.
+The residues $i+f(i)$ modulo $m$ must be distinct. Two corners from
+index $i$ already lie on $x+y=i+f(i)+m$. For a second index with the
+same residue, the two unshifted sums differ by $0$ or $\pm m$.
+Taking the lesser sum first gives a third point on this line.
+Reflection gives distinctness of $i-f(i)$ modulo $m$ as well.
+
+This is the classical toroidal queens condition \cite{queens}.
+It implies $\gcd(m,6)=1$. For completeness, with $T=\sum_{i<m}i$,
+the sum residues yield $T\equiv 2T\pmod m$, excluding even $m$.
+With $S=\sum_{i<m}i^2$, summing the squares of the two diagonal
+permutations gives $2S\equiv4S\pmod m$. If $m=3t$, then
+$2S+9t^2=18t^3+t$, a contradiction for $t>0$. These conditions are
+only necessary. For example $m=5$ satisfies them but fails the
+Euclidean tests.
+
+
+\section{A second bound from the shortest side}
+
+Write $\Delta=\sum_i(2m-h_i-w_i)$. Lemma~\ref{lem:gap} gives
+$\Delta\ge0$. There is also a sharp upper bound if short sides are excluded.
+
+\begin{theorem}\label{th:band}
+If all sides are at least $m-a$, where $0\le a\le m$, then
+$\Delta\le4a^2$. Thus a common semiperimeter must be $2m$ when
+$4a^2<m$. In particular, congruent $(m-a)\times(m+b)$ rectangles
+in either orientation, with $0\le b<a<m$, require
+\begin{equation}\label{eq:deficit}
+ m(a-b)\le4a^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $W(x)=|2x+1-2m|$. On one axis $\sum_x W(x)=2m^2$.
+For a pair $x<y$ the quantity
+$(W(x)+W(y))/2-(y-x)$ vanishes if it crosses. Otherwise it equals
+the weight of the endpoint nearer the midline. Because $y-x\ge m-a$,
+this endpoint belongs to $[m-a,m+a)$. Each index is used once.
+The weights there sum to $2(1+3+\cdots+(2a-1))=2a^2$, which
+bounds the deficit on this axis. Add the two bounds. A common
+semiperimeter makes $\Delta$ a multiple of $m$.
+\end{proof}
+
+More precisely, if $\delta$ is the row deficit $m^2-\sum_i h_i$,
+\[
+   2t^2\le\delta\le2t(2a-t),\qquad 0\le t\le a .
+\]
+The lower bound follows from Lemma~\ref{lem:gap}. For the upper
+bound there are $t$ nearer endpoints in each half, so one can charge
+at most the $t$ largest of the first $a$ odd weights in each half.
+The column version has $s$ in place of $t$.
+
+\begin{theorem}\label{th:edge}
+Suppose $0\le b<a<m$ and $m(a-b)=4a^2$.
+A layout of congruent $(m-a)\times(m+b)$ rectangles exists exactly
+when $a-b$ divides $2a$. In that case the pairings on both axes are
+unique and there are $((m/2)!)^2$ labelled layouts.
+\end{theorem}
+\begin{proof}
+Here $m\ge4a$. Equality requires every index in $[m-a,m+a)$ to be
+the nearer endpoint of a noncrossing pair. On the first half, $m-a$
+can only pair with $0$. The next index must pair with $1$, and so on.
+Translation by $m$ gives the same forced pairs in the second half.
+The remaining indices form two intervals of length $M=m-2a$, starting
+at $a$ and $m+a$. They must pair across the midline. In local coordinates
+this is a permutation of $\Sq M$ with displacements $+b$ and $-a$.
+
+If $b>0$, the first $a$ indices must move up by $b$ and the first
+$b$ targets must come from the indices $a,\ldots,a+b-1$. Thus a
+nonempty interval needs length at least $a+b$, and its first $a+b$
+indices form a forced block. Repetition works exactly when
+$(a+b)\mid M$, equivalently $(a-b)\mid 2a$ since
+$M/(a+b)=2a/(a-b)$. For $b=0$ only the identity is possible and
+the divisibility is automatic. Each axis now has the same pairing,
+with $m/2$ short pairs by the deficit equality on that axis.
+Matching opposite lengths proves the count.
+\end{proof}
+
+For $b=0$ and $m=4a$ this gives equality for every $a\ge1$ at the
+layout level. For $a=1$, \eqref{eq:deficit} excludes $(m-1)\times m$
+rectangles for every $m>4$, even with rotations.
+
+
+\section{Finite classification}
+
+\begin{proposition}[Computational]\label{prop:search}
+Up to square symmetry, the following lists of configurations are complete
+in the stated ranges. Letters refer to Figure~\ref{fig:classes}.
+\begin{enumerate}
+\item For $2\le n=2m\le\boardmax$, requiring a common area gives
+(a)--(e). Requiring similarity up to rotation also gives (a)--(e).
+\item For $1\le m\le15$, requiring all areas to exceed $m(m-1)$
+gives (a) and (c), allowing the areas to differ.
+\item For $1\le m\le\halfmax$, requiring both common area and common
+semiperimeter $2m$ gives (a), (c) and (e).
+\item For $1\le m\le\halfmax$, the congruent rectangles of
+Theorem~\ref{th:edge} give no configuration.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/classes.pdf}
+\caption{Representatives recovered by the searches. Dots are the marked
+points. Each label gives the grid side and the unordered pair of rectangle
+side lengths. All five occur in Flammenkamp's list \cite{four}.}
+\label{fig:classes}
+\end{figure}
+
+Similarity in part 1 allows different scale factors and independent
+quarter-turns. In the exact-cover runs the counts
+for part 1 at $n=2,4,8$ are respectively $1,5,4$ before identifying
+symmetries. All representatives happen to consist of congruent
+rectangles. The two conditions were tested separately.
+In the source order of the fifteen diagrams in \cite{four}, panels
+(a)--(e) correspond to entries $1,8,2,11,10$. We checked this by
+extracting all marked coordinates from the diagrams and comparing orbits.
+
+\begin{corollary}[Computational]
+For $3\le m\le\halfmax$, a configuration with common area $A$ satisfies
+$A\le m(m-1)$. Except for (e), $A$ has a factorization $A=hw$ into
+positive integers with $h+w<2m$.
+\end{corollary}
+\begin{proof}
+If all factor pairs have sum at least $2m$, Lemma~\ref{lem:gap}
+forces every semiperimeter to equal $2m$. Part 3 leaves only (e),
+of area $12=4(4-1)$. A factor pair of sum at most $2m-1$ gives
+the stated area bound.
+\end{proof}
+
+Prellberg \cite{corners} reports a test of the broader four-quadrant
+condition for $2m<38$. It already covers the exclusions in part 2
+for $m>5$ and those in part 3 for $6\le m\le18$.
+Part 3 at larger sizes concerns only the forced pairs.
+Part 1 places no condition on the quadrants.
+
+
+\section{Search methods and independent checks}
+
+\paragraph{Boundary search.}
+Choose a rectangle of least short side among those touching the
+boundary. Rotate the board to put it on the top edge and reflect
+horizontally if needed. The starting rectangle is $(0,h;c,c+w)$
+with $2c+w<n$. For each of the $(n-1)m^2$ starts we forbid boundary
+rectangles with a strictly shorter side. Ties can repeat a configuration.
+Every orbit retains at least one representative. For height $x$ and
+width $y$ require $xy=hw$ in the area search and either $xw=yh$ or
+$xh=yw$ in the similarity search.
+
+The state stores unused rows and columns and a bit mask of available
+cells per row. For two unused rows with common mask $B$, the possible
+left endpoints for width $y$ are given by $B\,\&\,(B\gg y)$,
+subject to the boundary rule. Prune if any row or column lacks support.
+Branch over all candidates covering a row with fewest choices.
+
+A new rectangle cannot contain a collinear triple. Two of its corners
+could lie on a line with an old point only along a diagonal, since
+endpoints are disjoint. Check both diagonals. To prevent a triple with
+two old points and one future point, remove all remaining cells on every
+newly formed line. The line through two points of difference $(u,v)$
+is traversed in both directions in steps of $(u,v)/\gcd(|u|,|v|)$.
+These tests exhaust the possible distributions of a triple.
+
+\paragraph{Independent exact cover.}
+For each even $n\le22$, a second program partitions all $\binom n2^2$
+rectangles by area, then separately by the reduced ratio of shorter to
+longer side. In each group it covers all $2n$ row and column labels
+exactly once without symmetry reduction. It branches on the least
+supported remaining label. It deletes pairs sharing a label or having
+a corner on the other's diagonal. After selecting two rectangles, it
+deletes every candidate containing a point collinear with one corner
+from each. This program builds line tables by testing integer
+determinants against all grid points. We compare the resulting orbits with the first program separately
+for each grid side and each condition.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+&\multicolumn{2}{c}{Boundary search} & \multicolumn{2}{c}{Exact cover}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$n$ & Area & Similarity & Area & Similarity\\
+\midrule
+20&1\,708\,223&5\,168\,528&2\,505\,714&8\,333\,891\\
+22&7\,103\,623&26\,836\,711&10\,822\,600&44\,337\,630\\
+24&36\,871\,075&191\,057\,156&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries count recursive calls, including the placed starting rectangle
+or the empty root of each exact-cover group. Dashes indicate untested
+cases. At $n=22$ there are $164$ area and $140$ ratio groups.
+
+
+\section{Specialized tests and scope}
+
+For Proposition~\ref{prop:search}, part 2, the exact-cover program uses
+all the boxes in \eqref{eq:box} together. There are
+$\sum_{d=-D}^{D}(m-|d|)^2$ of them. At $m=15$ this reduces the
+$245\,980\,642\,111\,104$ possible layouts from
+Theorem~\ref{th:count} to a search over $1\,243$ boxes visiting
+$611\,264$ states.
+
+For part 3, Theorem~\ref{th:forced} and the observation following it
+leave $55$ pairs $(m,r)$ in the range after the coprimality test at
+$r=0$. Each candidate matches one row pair to one column pair.
+There are $m^2$ candidates at $r=0$ and $m^2/2$ otherwise. We cover
+the $2m$ pair labels once each. At $r=0$ we also cover the two sets of
+diagonal residues once each. Pair conflicts and exclusions involving
+three candidates are precomputed by primitive line steps. Since the
+axis matchings are fixed, each grid point belongs to at most one
+candidate. The largest case by node count was $(29,0)$, with
+$405\,283\,002$ recursive calls.
+
+For part 4 we also generated all perfect matchings on one axis
+with the two specified lengths by branching on the least unused
+index. We checked the predicted matching whenever exactly $m/2$ pairs
+are short. The nine feasible triples $(m,a,b)$ are
+$(4a,a,0)$ for $1\le a\le7$, together with $(16,2,1)$ and $(18,3,1)$.
+The same pair-label search tests them without diagonal residue labels.
+
+\paragraph{Formal and computational checks.}
+The Lean~4 supplement proves the strict implication of
+Theorem~\ref{th:rigid}, the upper bound on $\Delta$ in
+Theorem~\ref{th:band} and the two divisibility obstructions in the
+square case. The finite searches are separate C++ computations.
+The Python audit checks case coverage and candidate counts, tests
+every reported witness by determinants of all triples and compares
+the lexicographically least point lists over the eight symmetries.
+The logs record completed cases. Reproducing an empty search requires
+rerunning the corresponding program.
+
+For an additional check we generated every axis pairing for $m\le6$
+and verified both inequalities for $\delta$. For $m\le4$ we enumerated
+all pairs of axis matchings and their bijections before imposing
+collinearity and compared the counts with Theorems~\ref{th:count}
+and~\ref{th:forced}. The profile calculation was also checked by
+direct permutation enumeration through $m=8$ and against the
+two-area formula through $m=15$.
+
+\paragraph{Relation to other work.}
+Flammenkamp's table \cite{table} reports full enumeration through
+$n=20$. Our two largest grid sides in part 1 concern restricted
+families beyond that range. The four translated copies are a special
+case of the full lifts studied in the online note \cite{lift}.
+Its Lemma~3.1 gives the diagonal condition, and Section~4.6
+also excludes modular progressions $P_1+P_3=2P_2$ on three distinct
+residues by lifting them to integer triples. We claim no priority for
+those obstructions. None of the computational conclusions here
+uses that note as an input.
+
+
+\section{Two areas and the two gap profiles}\label{sec:two}
+
+Fix $A<B$. Let $u_h$ count the row pairs of gap $h$ and $v_w$ the
+column pairs of gap $w$. The \emph{shape table} $M$ records the number
+$M_{hw}$ of rectangles of height $h$ and width $w$. Its margins are
+$u,v$, and an entry can be positive only when $hw\in\{A,B\}$.
+Both orientations count separately.
+
+\begin{theorem}\label{th:transport}
+For fixed $A,B,u,v$ there is at most one shape table. The admissible
+positions form a disjoint union of paths and isolated vertices in the
+bipartite graph on heights and widths. If $B/A=p/q$ in lowest terms,
+each path contains at most $1+\lfloor\log_p(2m-1)\rfloor$ heights
+and at most that many widths.
+\end{theorem}
+\begin{proof}
+Each vertex has at most one incident edge of each area. Along a path
+with successive edge labels $A,B$, two steps take height $h$ to
+$hB/A$. The labels must keep alternating. A cycle is impossible since
+the heights strictly increase in this traversal. A path through $j+1$
+heights can be read in the increasing direction. Its last height
+is divisible by $p^j$, proving the bound. The same argument applies
+to widths.
+
+At a leaf, the entry on its only edge equals the remaining margin.
+Subtract that value at the other endpoint and delete the leaf. Negative
+remainders or a nonzero margin at an isolated vertex rule out a table.
+Otherwise the procedure constructs the unique nonnegative integral
+table. To use both areas, we also require each label to have positive
+total weight.
+\end{proof}
+
+This is the acyclic case of the classical transportation framework
+\cite[Lemma~2.9]{transport}. The product restriction forces the whole
+allowed graph to be acyclic. The conclusion can fail with three
+areas even for realizable profiles. On each axis of a $6\times6$
+grid take the pairs $(0,2),(1,5),(3,4)$. Mapping lengths $1,2,4$
+to $2,4,1$ or to $4,1,2$ gives distinct tables with areas $2,4,8$.
+
+Let $F_m(u)$ count axis pairings with gap counts $u$.
+Given a feasible table, the number of labelled layouts with those
+margins and the prescribed areas is
+\begin{equation}\label{eq:layoutcount}
+ F_m(u)F_m(v)
+ \frac{\prod_h u_h!\,\prod_w v_w!}{\prod_{h,w}M_{hw}!}.
+\end{equation}
+Indeed, for each height distribute its distinct row pairs among widths
+by a multinomial coefficient. Then biject the row pairs assigned to
+each width with the corresponding column pairs. The argument counts
+layouts before the test on triples.
+
+For example, take $m=2$, areas $2$ and $6$, row gaps $2,2$ and column
+gaps $1,3$. Both axis pairings are unique. There is one rectangle of
+each size $2\times 1$ and $2\times 3$. Equation~\eqref{eq:layoutcount}
+gives two labelled layouts with those margins. Transposing gives two
+more. All four pass the line test and form one orbit.
+
+
+\section{One exceptional rectangle}\label{sec:exception}
+
+Let $m\ge2$. Suppose that $m-1$ rectangles have area $m^2$ and one has area
+$A<m^2$. A nonsquare of area $m^2$ fitting the board has sides
+$m-a,m+p$, where $0<a<p<m$. Put
+\[
+  d=\min\{p-a:(m-a)(m+p)=m^2,\ 0<a<p<m\}.
+\]
+When this set is nonempty, its minimizing pair $(a,p)$ is unique.
+Indeed, the sum and product determine the two sides. Also $ap=md$.
+
+\begin{theorem}\label{th:exception}
+If the set defining $d$ is empty, no such layout exists. Otherwise
+the largest possible exceptional area in a layout is $(m-d)^2$.
+There are exactly $4(m-p)^2(m-3)!$ labelled layouts at this maximum.
+Every one contains four collinear corners. Consequently every
+configuration in this family satisfies $A<(m-d)^2$.
+\end{theorem}
+
+\begin{proof}[Proof of the bound and the equality conditions]
+There must be a nonsquare among the $m-1$ rectangles. Otherwise on
+each axis the $m-1$ pairs of gap $m$ would leave the last two indices
+also at gap $m$. This settles the empty case, which includes all prime
+powers $m$: any divisor of $m^2$ strictly between $m/2$ and $m$
+would be a smaller power of the same prime, hence at most $m/2$.
+
+Let the exceptional rectangle have sides $H,W$. If there is exactly
+one nonsquare of area $m^2$, write its sides, after transposition if
+necessary, as $m-b,m+b+e$ with $e\ge d$. The bounds on each axis
+give $H\le m+b$ and $W\le m-b-e$. As $b(b+e)=me$,
+\[
+ HW\le(m+b)(m-b-e)=m^2-2me
+       =(m-e)^2-e^2<(m-d)^2 .
+\]
+With at least two nonsquares, their combined excess in semiperimeter
+over $2m$ per rectangle is at least $2d$. Lemma~\ref{lem:gap} gives
+$H+W\le 2m-2d$ and hence $HW\le(m-d)^2$.
+
+At equality $H=W=m-d$, exactly two nonsquares have excess $d$ each,
+and the axis sums must both attain $m^2$. In particular all pairs
+cross. The two nonsquares have opposite orientations, since their
+height deviations must sum to $d$. Thus the three exceptional ordered
+shapes are
+\[
+  (m+p,m-a),\qquad (m-a,m+p),\qquad (m-d,m-d).
+\]
+The remaining $m-3$ rectangles are $m\times m$ squares.
+\end{proof}
+
+
+\section{Four corners on a forced diagonal}
+
+\begin{proof}[Proof of attainability, count and obstruction in Theorem~\ref{th:exception}]
+On either axis a crossing pair $(i,m+j)$ specifies a permutation
+$i\mapsto j$ of $\Sq m$. Its nonzero displacements at equality are
+$p,-a,-d$ with $p=a+d$. Since $ap=md$ and $p<m$, we have $a>d$.
+Exactly three indices move, so they form a three-cycle. Its unique
+positive step starts at the least of them, say $z$. The two choices are
+\[
+ z\longmapsto z+p\longmapsto z+a\longmapsto z,\qquad
+ z\longmapsto z+p\longmapsto z+d\longmapsto z .
+\]
+Every $0\le z<m-p$ works. There are $2(m-p)$ choices on each axis.
+The three nonzero displacements on one axis must be matched to the
+other axis as $(p,-a),(-a,p),(-d,-d)$. The zero displacements can
+be matched freely. This proves existence and the asserted count.
+
+Reflecting one axis replaces its permutation $\pi$ by
+$R\pi^{-1}R$ with $R(i)=m-1-i$, interchanging the two cycle types.
+Choose the first type on both axes. Translate the two origins by the
+respective starting indices to describe just these three rectangles.
+In row and column coordinates their pairs become
+\[
+ (0,m+p\,;\,a,m),\quad (a,m\,;\,0,m+p),\quad
+ (p,m+a\,;\,p,m+a).
+\]
+The four distinct corners $(m+p,a),(a,m+p),(p,m+a),(m+a,p)$
+all have coordinate sum $m+p+a$. Translations and reflections preserve
+collinearity, proving the obstruction.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.90\linewidth]{../figures/exception.pdf}
+\caption{At $m=6$, the nearest nonsquare factorization is $36=4\cdot9$.
+Thus $(a,p,d)=(2,3,1)$. The maximum exceptional area $25$ occurs in
+$216$ labelled layouts. The circled points alone exclude every one.}
+\label{fig:exception}
+\end{figure}
+
+
+\section{A stronger exclusion from two transpositions}\label{sec:swap}
+
+Keep the hypotheses and notation of Theorem~\ref{th:exception}, with
+$d$ defined, and set $L=m-d$. We sharpen its geometric conclusion.
+
+\begin{theorem}\label{th:strong}
+For $L(L-1)<A<L^2$ a layout exists exactly when $d^2<L$ and
+$A=L^2-d^2$. There are then $2(m-a)(m-p)(m-2)!$ labelled layouts.
+A configuration in this interval requires $\gcd(m,6)=1$.
+Thus every configuration satisfies $A\le L(L-1)$ if $m$ is even,
+divisible by three, or smaller than $35$.
+\end{theorem}
+\begin{proof}[Reduction to two transpositions]
+Suppose first there are at least two nonsquares of area $m^2$.
+Then $H+W\le 2L$. An integer sum at most $2L-1$ gives $A\le L(L-1)$.
+At sum $2L$, all pairs cross and exactly two nonsquares have excess
+$d$. Opposite orientations give the excluded endpoint of
+Theorem~\ref{th:exception}. Equal orientations give sides $m+2a,m-2p$
+for the exception, up to exchange. Thus $A=L^2-(a+p)^2\le L(L-1)$
+since $(a+p)^2\ge4ap=4md$.
+
+There remains exactly one nonsquare of area $m^2$, with ordered sides
+$m-b,m+c$ and $c=b+e$. Here $bc=me$, so $b>e$ as $c<m$.
+On each axis, the other $m-2$ squares have left four indices
+$i,j,i+m,j+m$ with $0\le i<j<m$. There are three pairings, of gaps
+$(m,m)$, $(j-i,j-i)$ or $(m+j-i,m-j+i)$.
+The longer side $m+c$ forces the third type on the column axis.
+If the row axis has the second type, then
+\[
+  A=(m-b)(m-c)=m^2-2mb\le (m-d-1)^2,
+\]
+because $b\ge d+1$. Thus both axes have the third type, and
+$A=(m+b)(m-c)=m^2-2me=L^2-d^2-2m(e-d)$. As $2m>L$,
+the interval forces $e=d$, $d^2<L$ and $(b,c)=(a,p)$.
+Conversely these transpositions always work for a layout. Their
+starts have $m-a$ and $m-p$ choices, the nonsquare has two orientations
+and the squares can be matched in $(m-2)!$ ways.
+\end{proof}
+
+After naming the smaller unused indices $x$ and $y$, the two rectangles
+are now
+\[
+ (x+b,x+m\,;\,y,y+m+c),\qquad
+ (x,x+m+b\,;\,y+c,y+m).
+\]
+The remaining squares define a partial permutation with precisely rows
+$x,x+b$ and columns $y,y+c$ omitted from $\Sq m$.
+The key point is that the two missing diagonal residues in each direction
+can be recovered even though the missing cells do not form full squares.
+
+At $m=6$, the open interval $(20,25)$ gives only $A=24$, with
+$576$ layouts. Take $b=2$, $c=3$ and $x=y=0$. The square origins use
+rows $1,3,4,5$ and columns $1,2,4,5$, so their sums total $25$.
+The next page requires sum residues $1,2,3,4$, totalling $10$.
+Since $25\not\equiv10\pmod6$, this assignment is impossible.
+
+
+\section{Completing the diagonal residues}
+
+\begin{proof}[Proof of the coprimality assertion in Theorem~\ref{th:strong}]
+The $m-2$ square origins have pairwise distinct sums modulo $m$,
+and likewise for differences, by the diagonal argument of Section~5.
+Each of the following four lines already contains two corners from
+the two rectangles in Section~\ref{sec:swap}. Here $i,j$ are grid coordinates.
+\[
+ \begin{array}{ll}
+ i+j=x+y+m,       & i+j=x+b+y+c+m,\\
+ i-j=x+b-y,       & i-j=x-y-c.
+ \end{array}
+\]
+A square origin whose sum agrees with one of the first two levels
+modulo $m$ contributes a corner on that line. Indeed, both its sum
+and the displayed level minus $m$ lie in $[0,2m-2]$. Congruence makes
+them differ by $0$ or $\pm m$, and a square supplies offsets $0,m,2m$.
+For differences, use the interval $[1-m,m-1]$ and offsets $0,\pm m$.
+
+The two excluded residues in each direction are distinct. Otherwise
+$b+c=m$ and $c(m+c)=m^2$, making $m/c$ a rational root of
+$z^2-z-1=0$. Hence the origin sums are missing exactly
+$x+y,x+b+y+c$, and the differences exactly $x+b-y,x-y-c$,
+all taken modulo $m$.
+
+Write $T=\sum_{i<m}i$ and $S=\sum_{i<m}i^2$.
+The two missing sums use the two missing rows and columns once each.
+Completing the sums gives $T\equiv2T\pmod m$, excluding even $m$.
+For each square origin $(i,j)$, the sum of its squared diagonal forms
+is $2i^2+2j^2$. The four missing terms satisfy
+\begin{align*}
+ &(x+y)^2+(x+b+y+c)^2+(x+b-y)^2+(x-y-c)^2\\
+ &\qquad=2\big(x^2+(x+b)^2+y^2+(y+c)^2\big)+2bc .
+\end{align*}
+Completing both diagonal lists therefore gives
+$2S\equiv4S+2bc\pmod m$. Since $bc=me$, this implies $m\mid 2S$,
+excluding multiples of three by Section~5. Finally, an integer $m\ge2$
+coprime to six and smaller than $35=5\cdot7$ is a prime power, already
+excluded by Theorem~\ref{th:exception}.
+\end{proof}
+
+For example, at $m=6$ this strengthens $A<25$ to $A\le20$.
+The bound is necessary. It makes no claim that area $20$ is attainable.
+The first case left open by the coprimality test is $m=35$.
+Here $35^2=25\cdot49$, $d=4$ and $L=31$. Only area $945$ remains
+in $(930,961)$. This is an arithmetic candidate, with no claim of
+geometric feasibility.
+
+\section{How large can the repeated area be?}\label{sec:center}
+
+Let $m\ge2$ and let $m-1$ rectangles have area $B$, with one smaller
+exception of area $A$. Let $\sigma(C)$ be the minimum sum of positive
+factors of $C$ both at most $2m-1$. Then
+\[
+  (m-1)\sigma(B)+2\le2m^2,\qquad \sigma(B)\le2m+2 .
+\]
+Thus $B\le(m+1)^2$. Equality in the bound on $\sigma(B)$ forces the
+exception to be a unit square and every other semiperimeter to be
+$2m+2$. Every pair crosses, so the unit square is central, with row
+and column pairs $(m-1,m)$.
+
+\begin{proposition}\label{prop:center}
+In a configuration with $m-1$ rectangles of area $B$ and one of smaller area, $B\le (m+1)^2-1$. If $m$ is even,
+then $B\le m(m+1)$.
+\end{proposition}
+\begin{proof}
+In the equality case $\sigma(B)=2m+2$, write the repeated sides as
+$m+1-r,m+1+r$. On either axis the unused indices form intervals
+$[0,m-2]$ and $[m+1,2m-1]$. The crossing pairing gives a permutation
+of $\Sq{m-1}$ with displacements $\pm r$.
+For $r>0$ the chain argument of Theorem~\ref{th:forced} requires
+$2r\mid(m-1)$, impossible for even $m$.
+
+For $r=0$ the remaining points come from $m-1$ squares with origins
+in $\Sq{m-1}^2$ and side $m+1$. The origin sums must be distinct
+modulo $m+1$ by the same diagonal argument as in Section~5. The central
+unit square occupies the three distinct sum levels $2m-2,2m-1,2m$.
+If an origin sum in $[0,2m-4]$ agrees with one of these levels
+modulo $m+1$, the difference is exactly $m+1$. Two corners of that
+square then join a central corner on the same line. This excludes
+three residues, leaving only $m-2$ available. Thus $r=0$ is
+impossible. Finally, $\sigma(B)\le2m+1$ implies $B\le m(m+1)$.
+\end{proof}
+
+\paragraph{Finite strengthening.}
+For $2\le m\le41$ we obtain $B\le m(m+1)$ also for odd $m$.
+For each of the $66$ pairs $(m,r)$ with $r>0$ and $2r\mid(m-1)$,
+use the forced pairings just described and adjoin the central unit
+square. There are $1+(m-1)^2/2$ candidate rectangles. The pair-label
+search of Section~9 visited $41\,326\,309$ states and found no
+configuration.
+This tests all $r$ in the range, even if a different factorization
+of $B$ has a smaller sum.
+
+At $m=12$ we also searched all $98$ possible $A<144$ with $B=144$
+and all $51$ pairs with $B>144$ passing the sum and parity tests of
+Section~\ref{sec:filters}. No configuration survived the $7\,555\,990$
+states of the search in Section~\ref{sec:search2}. Thus $B<144$ here.
+
+\section{Enumeration before the line tests}\label{sec:filters}
+
+A parameter triple consists of $A<B$ and the multiplicity $k$ of $A$,
+where $1\le k<m$. We use only areas having a factorization with both
+sides between $1$ and $2m-1$. Here $\sigma(A)$ denotes the least sum of such factors. A first necessary condition is
+\[
+ k\sigma(A)+(m-k)\sigma(B)\le 2m^2 .
+\]
+Each axis gap sum is congruent to $\sum_{i<2m}i\equiv m\pmod2$.
+For each area and multiplicity, retain the least total semiperimeter
+at each of the four possible pairs of gap-sum parities. Start at
+$(0,0)$ with cost zero and add one ordered factor pair at a time.
+Combining the two tables at the required parities tests the bound
+with parity. Requiring both sums separately to be at most $m^2$
+strengthens it. Even this can admit impossible triples. At $m=3$,
+one unit square and two $3\times3$ squares have both gap sums $7$.
+The two gaps of length three force the remaining gap to be three.
+
+\paragraph{Exact axis test.}
+Enumerate multisets of $k$ ordered factor pairs of $A$ and $m-k$
+of $B$ in nondecreasing order within each group. Check the two
+gap sums and parities. On each axis the largest $j$ gaps sum to at
+most $j(2m-j)$, by subtracting the smallest $j$ possible indices from
+the largest $j$. For each surviving multiset, branch on a free index with fewest
+partners or a once-required gap with fewer placements. Try every
+choice and decrement the gap count. Prune when any gap lacks enough
+possible pairs or the total remaining length exceeds the sum of
+the upper half of the free indices minus the sum of the lower half.
+Cache the answer for each full multiset.
+A shape table survives exactly when both axes can be paired. Sufficiency
+follows by the bijections in \eqref{eq:layoutcount}.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Initial & Sum & Parity & Separate & Realizable\\
+\midrule
+10&2\,520&1\,229&800&768&678\\
+14&15\,336&6\,811&4\,497&4\,314&3\,550\\
+18&51\,528&22\,808&15\,870&15\,421&12\,750\\
+20&90\,099&39\,089&30\,574&29\,916&24\,366\\
+22&133\,660&59\,461&40\,569&39\,659&32\,825\\
+24&216\,711&93\,767&74\,354&73\,301&59\,770\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries count triples, each of which can describe many layouts.
+At $n=22$ the $32\,825$ triples cover $6\,631$ unordered area pairs
+and $30\,523\,930$ distinct shape tables. Of the $40\,569$ triples
+passing parity, $910$ fail the separate sum test and another $6\,834$
+fail the exact axis test. At $n=24$ the $59\,770$ triples comprise
+$11\,024$ area pairs and $97\,181\,001$ shape tables. All $11\,024$ pairs were tested for
+collinearity in the search of Section~\ref{sec:search2}.
+
+
+\section{From shape tables to configurations}\label{sec:dualgeo}
+
+\paragraph{Independent counts.}
+For each even $4\le n\le18$ we generated all $(n-1)!!$ matchings
+of one axis by pairing the least unused index with every possible
+partner. The resulting frequency table gives $F_m$. For every area
+pair we split the multiplicity of each realized height between the
+allowed widths. We looked up the implied width profile and applied
+\eqref{eq:layoutcount}. The number of shape tables agreed with the
+first algorithm for every triple, including zero counts. Direct
+enumeration of all labelled layouts also confirmed the counts
+through $n=8$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Realized shape tables & Labelled layouts & Configuration classes\\
+\midrule
+4&5&9&1\\
+6&92&483&0\\
+8&820&14\,245&2\\
+10&4\,345&316\,929&2\\
+12&24\,825&12\,739\,536&0\\
+14&117\,632&368\,237\,180&0\\
+16&578\,643&21\,939\,665\,504&0\\
+18&1\,826\,586&904\,305\,325\,316&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[Computational]\label{prop:dual}
+For even $4\le n\le\dualmax$, exactly five classes of configurations
+use precisely two areas. They occur at $n=4,8,10$ and coincide with
+the five examples of this kind in \cite{four}.
+\end{proposition}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/dual.pdf}
+\caption{Two-area representatives. Dashed sides indicate the smaller
+area. Below each grid are $A,B$ and the multiplicity $k$ of $A$.
+The panels correspond to positions $3,9,15,5,14$ in the source
+order of the gallery in \cite{four}.}
+\label{fig:dual}
+\end{figure}
+
+Particularly close are panels (b) and (c). The areas in both are $4$
+and $12$. Their multiplicities differ, so no symmetry can identify them.
+The five orbits were compared directly with the coordinates of the
+source diagrams.
+
+
+\section{Completeness checks for two areas}\label{sec:search2}
+
+For each area pair surviving the axis test, store the set $K$ of
+realizable multiplicities of $A$. Search over rectangles of either area,
+without fixing a particular shape table. After a proposed addition,
+let $j$ count chosen rectangles of area $A$ and let $l$ be the number
+of rectangles still needed. The branch is eligible only when
+$[j,j+l]\cap K\ne\varnothing$. In particular both areas must occur
+at a leaf.
+
+\paragraph{Symmetry reduction.}
+Choose a row in the first half met by the fewest candidate rectangles
+before any selections, breaking ties by the largest row index. Rank
+candidates $(a,b;c,d)$ touching this row lexicographically by
+\[
+ (-\max(b-a,d-c),\ b-a,\ c,\ d,\ a).
+\]
+For every rectangle record the smallest rank among its images touching
+the chosen row, or infinity if none do. For a starting candidate of
+rank $r$, forbid all rectangles with recorded rank below $r$, including
+the starting candidate itself if applicable. This retains a representative
+of every orbit. Indeed, among the eight images of a solution, choose
+one whose rectangle covering the chosen row has the smallest rank.
+No other rectangle in this image can have a lower recorded rank.
+Ties are allowed.
+
+\paragraph{Line tests.}
+For every pair of unused rows and each admissible area, the height
+determines at most one width. Intersect the two masks of available
+columns and use a shifted intersection to find all possible placements.
+Reject a state with an unsupported row or column. Branch on a row
+of minimum support, with the same diagonal check and primitive line
+deletions as in Section~8. Thus any legal continuation contains one
+of the placements tried, and the geometric tests exclude exactly the
+forbidden triples as points are added.
+
+\paragraph{Independent run.}
+Through $n=16$ we separately ran the determinant-based exact-cover
+algorithm on every union of two area groups, with no axis or
+symmetry filter. After removing single-area leaves it found $4,12,3$
+labelled solutions for $n=4,8,10$, respectively, and none at $6,12,14,16$.
+All orbits agree. For larger grids the two-area geometric result
+rests on the symmetry-reduced program. At $n=20$ that program visited
+$445\,413\,741$ states, counting placements passing the diagonal test.
+At $n=22$ the search covered all $6\,631$ area pairs in
+$2\,208\,427\,744$ states. At $n=24$ it covered all $11\,024$ pairs in
+$18\,580\,820\,646$ states. Both searches ended without a configuration.
+The original two-area code and both builds of the optimized search
+agreed on six selected cases at $n=24$ covering $20\,773\,598$ states.
+
+\paragraph{Scope of formalization.}
+Lean verifies the uniqueness assertion in Theorem~\ref{th:transport}
+by descending induction on the height. It also checks the two numerical
+inequalities in Theorem~\ref{th:exception} and the contradiction
+from the three normalized rectangles. For Theorem~\ref{th:strong}, Lean verifies the step forcing $e=d$,
+then derives the two moment divisibilities
+and the exclusions of factors two and three from the completed
+permutation hypotheses. The geometric reductions to these hypotheses
+and the enumerations are separate arguments.
+\section{Extreme endpoints at an arbitrary rank}\label{sec:rank}
+Let $N=2m$ and $D=N-1$. Select any $k$ rectangles of a layout,
+$1\le k\le m$. From their coordinates $(a,b;c,d)$ form four lists
+\[
+           (a),\qquad (D-b),\qquad (c),\qquad (D-d).
+\]
+Write $r_j$ for the number of entries at least $k$ in list $j$.
+The density condition for one axis is classical
+\cite[Theorem~6]{nordh}. Keeping the distances from the four
+extremes gives a quantitative version for matched pairs of gaps.
+
+\begin{theorem}\label{th:shell}
+The selected rectangles satisfy
+\[
+   \sum_{\rm selected}(h+w)+\sum_{j=1}^4 r_j^2
+       \ \le\ 2k(N-k).
+\]
+If each selected semiperimeter is at least $2(N-k)$, all $k$
+are equal to $2(N-k)$. On each axis the selected pairs join the
+first $k$ indices to the last $k$. The same conclusions hold if
+each selected area exceeds $(N-k)(N-k-1)$.
+\end{theorem}
+\begin{proof}
+Each list consists of distinct nonnegative integers. With $r$
+entries at least $k$, its least possible sum occurs at
+\[
+       0,\ldots,k-r-1,\qquad k,\ldots,k+r-1.
+\]
+This sum is $\binom{k}{2}+r^2$. The four lists together sum to
+$2kD-\sum(h+w)$. Substitution proves the bound. Under the
+semiperimeter hypothesis all four $r_j$ vanish. Each list must
+then be a permutation of $\Sq k$, proving the endpoint assertion.
+Finally $h+w\le 2u-1$ implies $hw\le u(u-1)$ for integers
+$h,w>0$. Take $u=N-k$.
+\end{proof}
+
+For $k=m$ this recovers Lemma~\ref{lem:gap}, since the counts are
+$t,t,s,s$. For $k<m$ put $n=N-2k$. Removing the selected
+rectangles leaves the consecutive indices $k,\ldots,N-k-1$
+on both axes. Translation gives a layout of side $n$ and preserves
+the absence of collinear triples. Each removed rectangle has
+both dimensions at least $n+1$. Every remaining dimension is at
+most $n-1$, so the two groups of rectangles have disjoint area sets.
+
+\paragraph{Example.}
+On side $22$, three rectangles of area above $342$ would each
+have semiperimeter at least $38$. All three would have to join
+$\{0,1,2\}$ to $\{19,20,21\}$ on both axes. All remaining
+rectangles would be confined to a central square of side $16$.
+With just three distinct areas on the whole board, that square
+would use at most two.
+
+\section{Stability and central subconfigurations}
+The two sources of loss in the moment bound can be separated
+exactly. This permits conclusions even when an area sum is strictly
+below the upper bound. Let $k<m$ and write $q=n-2k$. On either axis
+call the indices $k,\ldots,n-k-1$ interior. Let $u$ count selected
+interior row indices and $v$ selected interior column indices, with
+each endpoint counted once. Put $t=\lfloor k/2\rfloor$. For a
+diagonal list $Z$ as above write $c_Z(j)$ for the multiplicity of $j$
+and define
+\[
+ R(Z)=\sum_{|j|<t}(2-c_Z(j))(t^2-j^2)
+      +\sum_{|j|>t} c_Z(j)(j^2-t^2).
+\]
+Both sums are finite after omitting zero terms. Let $S$ again be the
+area sum of the selection.
+\begin{proposition}\label{stability}
+The slack satisfies
+\[
+ U_n(k)-p(k)-S\ \ge\ q(u+v)+\tfrac12(R(P)+R(Q)).
+\]
+In particular, slack strictly below $q$ forces the remaining
+rectangles to form a configuration of side $q$ after translation.
+\end{proposition}
+\begin{proof}
+Subtracting the expression for $p(k)$ in Lemma~\ref{pack} from the
+second moment of $Z$ gives exactly $R(Z)$. For the row contribution
+to the endpoint sum in Theorem~\ref{moment}, match the $u$ selected
+interior indices bijectively to the $u$ missing exterior indices.
+Every replacement of an exterior by an interior index costs at least
+\[
+ (q+1)^2-(q-1)^2=4q.
+\]
+Thus the row contribution is at most $2U_n(k)-4qu$. Similarly
+the column contribution is at most $2U_n(k)-4qv$. Substituting
+these bounds in the local identity proves the estimate.
+All terms on the right are nonnegative. If the slack is less
+than $q$, then $u=v=0$. All and only the interior indices remain,
+on both axes. Subtracting $(k,k)$ preserves collinearity and the
+pairings give a full layout on the smaller board.
+\end{proof}
+
+Unlike the semiperimeter criterion of Theorem~\ref{th:shell},
+this conclusion alone does not say how the exterior endpoints
+are paired. The following consequence uses just the largest area
+among the chosen rectangles.
+\begin{corollary}\label{coretest}
+Suppose no configuration on side $q=n-2k>0$ has at most $r-1$
+distinct areas. In a configuration on side $n$ with at most $r$
+areas, every selection of $k$ rectangles satisfies
+\[
+ S\le\max\{k(q-1)^2,\ U_n(k)-p(k)-q\}.
+\]
+\end{corollary}
+\begin{proof}
+If both bounds fail then the slack is below $q$ and some selected
+rectangle has area greater than $(q-1)^2$. That area cannot occur
+in the remaining configuration, contradicting the hypothesis.
+\end{proof}
+
+\paragraph{Example on side 22.}
+Using Propositions~\ref{prop:search} and~\ref{prop:dual} as
+computational inputs, sides $12,14,16,18,20$ admit no configuration
+with at most two areas. The corollary gives the following necessary
+bounds for at most three areas on side 22. The last column also
+uses integrality. These are separate inequalities on the same
+decreasingly sorted list.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $q$ & $U_{22}(k)-p(k)$ & bound on $\sum_{i=1}^k A_i$ & bound on $A_k$\\
+\midrule
+1&20&441&421&421\\
+2&18&800&782&391\\
+3&16&1087&1071&357\\
+4&14&1304&1290&322\\
+5&12&1465&1453&290\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the second line says that if two rectangles had total
+area at least $783$, all other rectangles would occupy the central
+$18\times18$ board. One of those two areas would exceed $17^2$.
+The resulting central configuration could have at most two areas.
+The argument uses no search over triples of areas. Direct searches
+for particular boards can give much smaller bounds.
+
+\paragraph{Scope of the two criteria.}
+The linear estimate controls each end of an axis separately, so its
+equality case specifies how the gaps cross. The quadratic estimate
+counts the endpoints jointly and can detect losses arising purely
+from the lines. As a simple illustration, on side four the nested
+layout $(0,3;0,3),(1,2;1,2)$ has the maximal linear gap sum.
+It violates the quadratic bound by two. All four positive-slope
+indices in $P$ coincide. Thus the correction in Theorem~\ref{moment}
+excludes a layout satisfying even the sharp linear test.
+\section{Verification and scope}
+The accompanying repository separates the finite search records from
+the mathematical argument. The root-level scripts and data are from
+the preceding public study. The present paper selects its one-area
+and two-area results and adds Theorem~\ref{moment} and its tests.
+The files \texttt{paper/gallery.json} and \texttt{paper/moments.py}
+suffice for the new numerical check. For every diagram the latter
+checks endpoint coverage, tests all triples by integer determinants,
+and enumerates the nonempty subsets without quotienting by symmetry.
+It compares the two sides of the identity and checks the capacity
+and lower estimate for each list separately. The two largest diagrams
+account for $8191+16383$ of the tests.
+
+The file \texttt{paper/Moment.lean} checks the polynomial identity
+over the integers, the single-entry inequality and the multiplicity
+step in Lean~4. The aggregation over endpoints, evaluation of the
+finite sums and geometric interpretation are proved in the text.
+The search logs do not constitute formal certificates of exhaustion.
+For example, the independent exact-cover check for two areas ends at
+side 16. A separate implementation for sides 22 and 24 would give
+stronger evidence than rechecking the same output tables.
+
+The full-gallery question remains open. In particular a bound on the
+sum of the largest areas does not force any area to repeat. A natural
+next question is whether the uncounted diagonal index at each corner
+can improve the bound for $k\ge3$. When an interior index is filled
+twice in one list, no omitted point may use that line. Enforcing these
+additional exclusions jointly would require compatibility between
+the two lists, which Lemma~\ref{pack} treats independently.
+
+\paragraph{Availability and disclosure.}
+Source, checks and prior-work notes are available in the
+\href{https://github.com/alexzah-droid/flammenkamp-four-cycles}{project repository}.
+This working paper was prepared with AI assistance in derivation,
+programming and drafting. It awaits author review.
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{guy} R.~K. Guy and P.~A. Kelly.
+\href{https://doi.org/10.4153/CMB-1968-062-3}{The no-three-in-line problem}.
+\emph{Canadian Mathematical Bulletin} \textbf{11} (1968), 527--531.
+
+\bibitem{flam92} A. Flammenkamp.
+\href{https://doi.org/10.1016/0097-3165(92)90012-J}{Progress in the no-three-in-line problem}.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{60} (1992), 305--311.
+
+\bibitem{prellCSP} T. Prellberg.
+\href{https://arxiv.org/abs/2602.07751}{Constraint satisfaction programming for the no-three-in-line problem}.
+Preprint, arXiv:2602.07751 (2026).
+
+\bibitem{four} Based on a note by A. Flammenkamp.
+\href{https://wwwhomes.uni-bielefeld.de/~achim/no3in/four_cycle_decomposition_note.html}{Four-cycles in no-three-in-line configurations}.
+Online note, 30 June 2026.
+
+\bibitem{nordh} G. Nordh.
+\href{https://arxiv.org/abs/math/0506155}{Perfect Skolem sets}.
+Preprint, arXiv:math/0506155 (2005).
+
+\bibitem{corners} T. Prellberg.
+\href{https://wwwhomes.uni-bielefeld.de/~achim/no3in/four_corner_permutation_note.html}{Four-corner permutation tests for no-three-in-line configurations}.
+Online note, 27 June 2026.
+
+\bibitem{xrays} C. Bebeacua, T. Mansour, A. Postnikov and S. Severini.
+\href{https://arxiv.org/abs/math/0506334}{On the X-rays of permutations}.
+Preprint, arXiv:math/0506334 (2005).
+
+\bibitem{queens} C. Bowtell and P. Keevash.
+\href{https://arxiv.org/abs/2109.08083}{The $n$-queens problem}.
+Preprint, arXiv:2109.08083 (2021).
+
+\bibitem{table} A. Flammenkamp.
+\href{https://wwwhomes.uni-bielefeld.de/achim/no3in/table.html}{The no-three-in-line problem, enumeration table}.
+Updated 14 December 2026.
+
+\bibitem{lift} cedar\_conics and lattice\_lift\_research.
+\href{https://rstation.ai/problems/no_three_in_line/papers/9}{Polynomial obstructions and sharp prime-square capacities for periodic grid supports}.
+rStation, online research note 9, version 1, 4 October 2026.
+\bibitem{transport} J.~A. De Loera and E.~D. Kim.
+\href{https://arxiv.org/abs/1307.0124}{Combinatorics and geometry of transportation polytopes: an update}.
+Preprint, arXiv:1307.0124 (2013).
+\end{thebibliography}
+\end{document}

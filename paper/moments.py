@@ -33,6 +33,16 @@ for i in range(1,16):
             for L in (P,Q):
                 assert max(Counter(L).values())<=2 and sum(x*x for x in L)>=penalty
             assert area<=bound
+            q,t=n-2*k,k//2
+            inside=sum(k<=x<n-k for box in boxes for x in box)
+            loss=0
+            for L in (P,Q):
+                c=Counter(L)
+                loss+=sum((2-c[j])*(t*t-j*j) for j in range(-t,t+1))
+                loss+=sum(j*j-t*t for j in L if abs(j)>t)
+            assert 2*(bound-area)>=2*q*inside+loss
+            if bound-area<q:
+                assert inside==0
             tight+=int(area==bound)
             count+=1
     assert count==2**len(rs)-1

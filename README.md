@@ -1,6 +1,12 @@
 # Area rigidity and shape restrictions for four-cycle no-three-in-line configurations
 
-## Status
+## Focused working paper · 20 December 2026
+
+[Diagonal moments and area restrictions](paper/article.pdf) · [Checks and source](paper/README.md) · [Prior work](paper/PRIOR_ART.md)
+
+The paper adds a bound on the area sum of any selection of rectangles and a stability criterion for a smaller central configuration. The unrestricted conjecture remains open. The longer manuscript below remains available for comparison.
+
+## Earlier study
 
 **active research release v3, work in progress**
 
